@@ -1,14 +1,8 @@
-
 package com.spartacus.model;
 
 import com.spartacus.interfaces.INTERFACE_locacao;
-import com.spartacus.db.ConexãoBD;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
 
 public class locacao implements INTERFACE_locacao {
 
@@ -41,90 +35,83 @@ public class locacao implements INTERFACE_locacao {
         this.id_carro_pk = id_carro_pk;
     }
 
+    // GETTERS
+
     public int getIdLocacao_Locacao() {
         return id_locacao_pk;
     }
 
-    public void cadastrar(locacao locacao) throws SQLException {
+    public LocalDate getDataAgendadaParaColeta_locacao() {
+        return DataAgendadaParaColeta_locacao;
+    }
 
-        String sql = """
-            INSERT INTO locacao (
-                dataAgendadaParaColeta_locacao,
-                horarioAgendadoParaColeta_locacao,
-                horaDeColeta_locacao,
-                dataDeColeta_locacao,
-                Periodo_locacao,
-                cliente_id_cliente_pk,
-                Carro_Disponivel_id_carro_pk
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """;
+    public LocalTime getHorarioAgendadoParaColeta_locacao() {
+        return HorarioAgendadoParaColeta_locacao;
+    }
 
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
+    public LocalTime getHorarioDeColeta_locacao() {
+        return HorarioDeColeta_locacao;
+    }
 
-            if (locacao.DataAgendadaParaColeta_locacao == null) {
-                comando.setNull(1, Types.DATE);
-            } else {
-                comando.setDate(
-                    1,
-                    java.sql.Date.valueOf(
-                        locacao.DataAgendadaParaColeta_locacao
-                    )
-                );
-            }
+    public LocalDate getDataDeColeta_locacao() {
+        return DataDeColeta_locacao;
+    }
 
-            if (locacao.HorarioAgendadoParaColeta_locacao == null) {
-                comando.setNull(2, Types.TIME);
-            } else {
-                comando.setTime(
-                    2,
-                    java.sql.Time.valueOf(
-                        locacao.HorarioAgendadoParaColeta_locacao
-                    )
-                );
-            }
+    public double getPeriodo_locacao() {
+        return Periodo_locacao;
+    }
 
-            if (locacao.HorarioDeColeta_locacao == null) {
-                comando.setNull(3, Types.TIME);
-            } else {
-                comando.setTime(
-                    3,
-                    java.sql.Time.valueOf(
-                        locacao.HorarioDeColeta_locacao
-                    )
-                );
-            }
+    public int getId_cliente_pk() {
+        return id_cliente_pk;
+    }
 
-            if (locacao.DataDeColeta_locacao == null) {
-                comando.setNull(4, Types.DATE);
-            } else {
-                comando.setDate(
-                    4,
-                    java.sql.Date.valueOf(
-                        locacao.DataDeColeta_locacao
-                    )
-                );
-            }
+    public int getId_carro_pk() {
+        return id_carro_pk;
+    }
 
-            comando.setDouble(
-                5,
-                locacao.Periodo_locacao
-            );
+    // SETTERS
 
-            comando.setInt(
-                6,
-                locacao.id_cliente_pk
-            );
+    public void setIdLocacao_Locacao(int id_locacao_pk) {
+        this.id_locacao_pk = id_locacao_pk;
+    }
 
-            comando.setInt(
-                7,
-                locacao.id_carro_pk
-            );
+    public void setDataAgendadaParaColeta_locacao(
+        LocalDate DataAgendadaParaColeta_locacao
+    ) {
+        this.DataAgendadaParaColeta_locacao =
+            DataAgendadaParaColeta_locacao;
+    }
 
-            comando.executeUpdate();
-        }
+    public void setHorarioAgendadoParaColeta_locacao(
+        LocalTime HorarioAgendadoParaColeta_locacao
+    ) {
+        this.HorarioAgendadoParaColeta_locacao =
+            HorarioAgendadoParaColeta_locacao;
+    }
+
+    public void setHorarioDeColeta_locacao(
+        LocalTime HorarioDeColeta_locacao
+    ) {
+        this.HorarioDeColeta_locacao =
+            HorarioDeColeta_locacao;
+    }
+
+    public void setDataDeColeta_locacao(
+        LocalDate DataDeColeta_locacao
+    ) {
+        this.DataDeColeta_locacao =
+            DataDeColeta_locacao;
+    }
+
+    public void setPeriodo_locacao(double Periodo_locacao) {
+        this.Periodo_locacao = Periodo_locacao;
+    }
+
+    public void setId_cliente_pk(int id_cliente_pk) {
+        this.id_cliente_pk = id_cliente_pk;
+    }
+
+    public void setId_carro_pk(int id_carro_pk) {
+        this.id_carro_pk = id_carro_pk;
     }
 }

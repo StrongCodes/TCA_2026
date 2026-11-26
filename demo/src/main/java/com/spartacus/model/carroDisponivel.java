@@ -1,13 +1,6 @@
-
 package com.spartacus.model;
 
 import com.spartacus.interfaces.INTERFACE_carroDisponivel;
-import com.spartacus.db.ConexãoBD;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Types;
 
 public class carroDisponivel extends carro implements INTERFACE_carroDisponivel {
 
@@ -47,106 +40,55 @@ public class carroDisponivel extends carro implements INTERFACE_carroDisponivel 
         this.preco_carroDisponivel = preco_carroDisponivel;
     }
 
-    public void cadastrar(carroDisponivel carro) throws SQLException {
+    // GETTERS
 
-        String sql = """
-            INSERT INTO Carro_Disponivel (
-                id_carro_pk,
-                ano_carroDisponivel,
-                cor_carroDisponivel,
-                disponibilidade_carroDisponivel,
-                nota_carroDisponivel,
-                preco_carroDisponivel,
-                desconto_id_desconto_pk
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """;
-
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
-            comando.setInt(1, carro.getId_carro_pk());
-            comando.setInt(2, carro.ano_carro);
-            comando.setString(3, carro.cor_carro);
-            comando.setBoolean(4, carro.Disponibilidade_carro);
-            comando.setFloat(5, carro.nota_carroDisponivel);
-            comando.setFloat(6, carro.preco_carroDisponivel);
-
-            if (carro.id_desconto_pk == null) {
-                comando.setNull(7, Types.INTEGER);
-            } else {
-                comando.setInt(7, carro.id_desconto_pk);
-            }
-
-            comando.executeUpdate();
-        }
+    public int getAno_carro() {
+        return ano_carro;
     }
 
-    public static Object ConsultarCarroDisponivelPorID(
-        int idCarro,
-        String AtributoDesejado
-    ) {
+    public String getCor_carro() {
+        return cor_carro;
+    }
 
-        String sql = """
-            SELECT *
-            FROM Carro_Disponivel
-            WHERE id_carro_pk = ?
-            """;
+    public boolean getDisponibilidade_carro() {
+        return Disponibilidade_carro;
+    }
 
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
+    public Integer getId_desconto_pk() {
+        return id_desconto_pk;
+    }
 
-            comando.setInt(1, idCarro);
+    public float getNota_carroDisponivel() {
+        return nota_carroDisponivel;
+    }
 
-            try (ResultSet resultado = comando.executeQuery()) {
+    public float getPreco_carroDisponivel() {
+        return preco_carroDisponivel;
+    }
 
-                if (resultado.next()) {
+    // SETTERS
 
-                    switch (AtributoDesejado) {
+    public void setAno_carro(int ano_carro) {
+        this.ano_carro = ano_carro;
+    }
 
-                        case "id_carro_pk":
-                            return resultado.getInt("id_carro_pk");
+    public void setCor_carro(String cor_carro) {
+        this.cor_carro = cor_carro;
+    }
 
-                        case "ano_carroDisponivel":
-                            return resultado.getInt("ano_carroDisponivel");
+    public void setDisponibilidade_carro(boolean Disponibilidade_carro) {
+        this.Disponibilidade_carro = Disponibilidade_carro;
+    }
 
-                        case "cor_carroDisponivel":
-                            return resultado.getString("cor_carroDisponivel");
+    public void setId_desconto_pk(Integer id_desconto_pk) {
+        this.id_desconto_pk = id_desconto_pk;
+    }
 
-                        case "disponibilidade_carroDisponivel":
-                            return resultado.getBoolean("disponibilidade_carroDisponivel");
+    public void setNota_carroDisponivel(float nota_carroDisponivel) {
+        this.nota_carroDisponivel = nota_carroDisponivel;
+    }
 
-                        case "nota_carroDisponivel":
-                            return resultado.getFloat("nota_carroDisponivel");
-
-                        case "preco_carroDisponivel":
-                            return resultado.getFloat("preco_carroDisponivel");
-
-                        case "desconto_id_desconto_pk":
-
-                            int idDesconto = resultado.getInt(
-                                "desconto_id_desconto_pk"
-                            );
-
-                            if (resultado.wasNull()) {
-                                return null;
-                            }
-
-                            return idDesconto;
-
-                        default:
-                            return null;
-                    }
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return null;
+    public void setPreco_carroDisponivel(float preco_carroDisponivel) {
+        this.preco_carroDisponivel = preco_carroDisponivel;
     }
 }

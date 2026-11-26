@@ -1,11 +1,6 @@
-
 package com.spartacus.model;
 
 import com.spartacus.interfaces.INTERFACE_telefone_cliente;
-import com.spartacus.db.ConexãoBD;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
 
 public class telefone_cliente implements INTERFACE_telefone_cliente {
 
@@ -23,36 +18,40 @@ public class telefone_cliente implements INTERFACE_telefone_cliente {
         this.cliente_id_cliente_pk = cliente_id_cliente_pk;
     }
 
+    // GETTERS
+
     public int getId_TelefoneCliente_pk() {
         return id_TelefoneCliente_pk;
     }
 
-    public void cadastrar(telefone_cliente telefone) throws SQLException {
+    public String getTelefone_TelefoneCliente() {
+        return telefone_TelefoneCliente;
+    }
 
-        String sql = """
-            INSERT INTO TelefoneCliente (
-                telefone_TelefoneCliente,
-                cliente_id_cliente_pk
-            )
-            VALUES (?, ?)
-            """;
+    public int getCliente_id_cliente_pk() {
+        return cliente_id_cliente_pk;
+    }
 
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
+    // SETTERS
 
-            comando.setString(
-                1,
-                telefone.telefone_TelefoneCliente
-            );
+    public void setId_TelefoneCliente_pk(
+        int id_TelefoneCliente_pk
+    ) {
+        this.id_TelefoneCliente_pk =
+            id_TelefoneCliente_pk;
+    }
 
-            comando.setInt(
-                2,
-                telefone.cliente_id_cliente_pk
-            );
+    public void setTelefone_TelefoneCliente(
+        String telefone_TelefoneCliente
+    ) {
+        this.telefone_TelefoneCliente =
+            telefone_TelefoneCliente;
+    }
 
-            comando.executeUpdate();
-        }
+    public void setCliente_id_cliente_pk(
+        int cliente_id_cliente_pk
+    ) {
+        this.cliente_id_cliente_pk =
+            cliente_id_cliente_pk;
     }
 }

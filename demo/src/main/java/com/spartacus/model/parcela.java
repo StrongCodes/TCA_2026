@@ -1,14 +1,8 @@
-
 package com.spartacus.model;
 
 import com.spartacus.interfaces.INTERFACE_parcela;
-import com.spartacus.db.ConexãoBD;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
 
 public class parcela implements INTERFACE_parcela {
 
@@ -44,7 +38,6 @@ public class parcela implements INTERFACE_parcela {
         this.status_parcela = status_parcela;
         this.locacao_id_locacao_pk = locacao_id_locacao_pk;
         this.compra_id_compra_pk = compra_id_compra_pk;
-
         this.ValorTotal_parcela = ValorTotal_parcela;
         this.ValorDeEntrada_parcela = ValorDeEntrada_parcela;
         this.MetodoDePagamento_parcela = MetodoDePagamento_parcela;
@@ -52,82 +45,120 @@ public class parcela implements INTERFACE_parcela {
         this.HorarioDePagamento_parcela = HorarioDePagamento_parcela;
     }
 
+    // GETTERS
+
     public int getId_parcela_pk() {
         return id_parcela_pk;
     }
 
-    public void cadastrar(parcela parcela) throws SQLException {
+    public int getNumeroDeParcelas_parcela() {
+        return NumeroDeParcelas_parcela;
+    }
 
-        String sql = """
-            INSERT INTO parcela (
-                NumeroDeParcelas_parcela,
-                DataDeVencimento_parcela,
-                status_parcela,
-                locacao_id_locacao_pk,
-                compra_id_compra_pk,
-                ValorTotal_parcela,
-                ValorDeEntrada_parcela,
-                MetodoDePagamento_parcela,
-                DataDePagamento_parcela,
-                HorarioDePagamento_parcela
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """;
+    public LocalDate getDataDeVencimento_parcela() {
+        return DataDeVencimento_parcela;
+    }
 
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
+    public String getStatus_parcela() {
+        return status_parcela;
+    }
 
-            comando.setInt(1, parcela.NumeroDeParcelas_parcela);
+    public Integer getLocacao_id_locacao_pk() {
+        return locacao_id_locacao_pk;
+    }
 
-            comando.setDate(
-                2,
-                java.sql.Date.valueOf(parcela.DataDeVencimento_parcela)
-            );
+    public Integer getCompra_id_compra_pk() {
+        return compra_id_compra_pk;
+    }
 
-            comando.setString(3, parcela.status_parcela);
+    public double getValorTotal_parcela() {
+        return ValorTotal_parcela;
+    }
 
-            if (parcela.locacao_id_locacao_pk == null) {
-                comando.setNull(4, Types.INTEGER);
-            } else {
-                comando.setInt(4, parcela.locacao_id_locacao_pk);
-            }
+    public double getValorDeEntrada_parcela() {
+        return ValorDeEntrada_parcela;
+    }
 
-            if (parcela.compra_id_compra_pk == null) {
-                comando.setNull(5, Types.INTEGER);
-            } else {
-                comando.setInt(5, parcela.compra_id_compra_pk);
-            }
+    public String getMetodoDePagamento_parcela() {
+        return MetodoDePagamento_parcela;
+    }
 
-            comando.setDouble(6, parcela.ValorTotal_parcela);
+    public LocalDate getDataDePagamento_parcela() {
+        return DataDePagamento_parcela;
+    }
 
-            comando.setDouble(7, parcela.ValorDeEntrada_parcela);
+    public LocalTime getHorarioDePagamento_parcela() {
+        return HorarioDePagamento_parcela;
+    }
 
-            comando.setString(
-                8,
-                parcela.MetodoDePagamento_parcela
-            );
+    // SETTERS
 
-            if (parcela.DataDePagamento_parcela == null) {
-                comando.setNull(9, Types.DATE);
-            } else {
-                comando.setDate(
-                    9,
-                    java.sql.Date.valueOf(parcela.DataDePagamento_parcela)
-                );
-            }
+    public void setId_parcela_pk(int id_parcela_pk) {
+        this.id_parcela_pk = id_parcela_pk;
+    }
 
-            if (parcela.HorarioDePagamento_parcela == null) {
-                comando.setNull(10, Types.TIME);
-            } else {
-                comando.setTime(
-                    10,
-                    java.sql.Time.valueOf(parcela.HorarioDePagamento_parcela)
-                );
-            }
+    public void setNumeroDeParcelas_parcela(
+        int NumeroDeParcelas_parcela
+    ) {
+        this.NumeroDeParcelas_parcela = NumeroDeParcelas_parcela;
+    }
 
-            comando.executeUpdate();
-        }
+    public void setDataDeVencimento_parcela(
+        LocalDate DataDeVencimento_parcela
+    ) {
+        this.DataDeVencimento_parcela =
+            DataDeVencimento_parcela;
+    }
+
+    public void setStatus_parcela(String status_parcela) {
+        this.status_parcela = status_parcela;
+    }
+
+    public void setLocacao_id_locacao_pk(
+        Integer locacao_id_locacao_pk
+    ) {
+        this.locacao_id_locacao_pk =
+            locacao_id_locacao_pk;
+    }
+
+    public void setCompra_id_compra_pk(
+        Integer compra_id_compra_pk
+    ) {
+        this.compra_id_compra_pk =
+            compra_id_compra_pk;
+    }
+
+    public void setValorTotal_parcela(
+        double ValorTotal_parcela
+    ) {
+        this.ValorTotal_parcela = ValorTotal_parcela;
+    }
+
+    public void setValorDeEntrada_parcela(
+        double ValorDeEntrada_parcela
+    ) {
+        this.ValorDeEntrada_parcela =
+            ValorDeEntrada_parcela;
+    }
+
+    public void setMetodoDePagamento_parcela(
+        String MetodoDePagamento_parcela
+    ) {
+        this.MetodoDePagamento_parcela =
+            MetodoDePagamento_parcela;
+    }
+
+    public void setDataDePagamento_parcela(
+        LocalDate DataDePagamento_parcela
+    ) {
+        this.DataDePagamento_parcela =
+            DataDePagamento_parcela;
+    }
+
+    public void setHorarioDePagamento_parcela(
+        LocalTime HorarioDePagamento_parcela
+    ) {
+        this.HorarioDePagamento_parcela =
+            HorarioDePagamento_parcela;
     }
 }

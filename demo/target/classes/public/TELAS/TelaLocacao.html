@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <title>SPARTACUS - Locação</title>
+    <link rel="icon" href="/imagens/Spartacus_Logo.png" type="image/png">
+    <link rel="stylesheet" href="/STYLES/style_TelaLocacao.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div id="DivPrincipalLocacao" class="DivPrincipalLocacao">
+
+        <div id="DivCabecalhoLocacao" class="DivCabecalhoLocacao">
+            <img id="DivLogoCabecalhoLocacao" class="DivLogoCabecalhoLocacao"
+                 src="/imagens/Spartacus_Logo.png">
+
+            <p id="ParagrafoTituloCabecalhoLocacao"
+               class="ParagrafoTituloCabecalhoLocacao">
+                Spartacus
+            </p>
+        </div>
+
+        <div id="DivImagemLocacao" class="DivImagemLocacao"></div>
+
+        <div id="DivInformacoesLocacao" class="DivInformacoesLocacao">
+            <div id="DivConteudoLocacao" class="DivConteudoLocacao">
+
+                <p id="ParagrafoTituloLocacao" class="ParagrafoTituloLocacao">
+                    FINALIZAR LOCAÇÃO
+                </p>
+
+                <p id="ParagrafoModeloLocacao" class="ParagrafoModeloLocacao">
+                    Carregando...
+                </p>
+
+                <p id="ParagrafoCorLocacao" class="ParagrafoCorLocacao">
+                    Carregando...
+                </p>
+
+                <div class="DivLinhaLocacao"></div>
+
+                <p id="ParagrafoPrecoLocacao" class="ParagrafoPrecoLocacao">
+                    R$ 0,00
+                </p>
+
+                <p class="ParagrafoTituloPagamento">FORMA DE PAGAMENTO</p>
+
+                <div id="DivOpcoesPagamentoLocacao"
+                     class="DivOpcoesPagamentoLocacao">
+
+                    <div class="DivPagamentoLocacao"
+                         onclick="SelecionaPagamentoLocacao('Cartão', this)">
+                        <p>Cartão</p>
+                    </div>
+
+                    <div class="DivPagamentoLocacao"
+                         onclick="SelecionaPagamentoLocacao('Pix', this)">
+                        <p>Pix</p>
+                    </div>
+
+                    <div class="DivPagamentoLocacao"
+                         onclick="SelecionaPagamentoLocacao('Boleto', this)">
+                        <p>Boleto</p>
+                    </div>
+
+                    <div class="DivPagamentoLocacao"
+                         onclick="SelecionaPagamentoLocacao('Dinheiro', this)">
+                        <p>Dinheiro</p>
+                    </div>
+                </div>
+
+                <p class="ParagrafoTituloParcelamento">PARCELAMENTO</p>
+
+                <select id="SelectParcelasLocacao"
+                        class="SelectParcelasLocacao"
+                        onchange="AtualizaParcelamentoLocacao()">
+                    <option value="1">1x sem juros</option>
+                    <option value="2">2x sem juros</option>
+                    <option value="3">3x sem juros</option>
+                    <option value="6">6x sem juros</option>
+                    <option value="12">12x sem juros</option>
+                    <option value="18">18x sem juros</option>
+                    <option value="24">24x sem juros</option>
+                    <option value="36">36x sem juros</option>
+                </select>
+
+                <p id="ParagrafoValorParcelaLocacao"
+                   class="ParagrafoValorParcelaLocacao">
+                    1x de R$ 0,00
+                </p>
+
+                <p id="ParagrafoPagamentoSelecionadoLocacao"
+                   class="ParagrafoPagamentoSelecionadoLocacao"></p>
+
+                <div id="DivBotaoFinalizarLocacao"
+                     class="DivBotaoFinalizarLocacao"
+                     onclick="FinalizarLocacao()">
+                    CONFIRMAR LOCAÇÃO
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/SCRIPTS/script_ControlaElementosComplexos.js" defer></script>
+    <script src="/SCRIPTS/script_ControlaElementosSimples.js" defer></script>
+    <script src="/SCRIPTS/script_TelaLocacao.js" defer></script>
+</body>
+</html>

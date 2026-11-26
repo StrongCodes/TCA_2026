@@ -2,11 +2,6 @@ package com.spartacus.model;
 
 import java.time.LocalDate;
 import com.spartacus.interfaces.INTERFACE_desconto;
-import com.spartacus.db.ConexãoBD;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Date;
 
 public class desconto implements INTERFACE_desconto {
 
@@ -27,46 +22,45 @@ public class desconto implements INTERFACE_desconto {
         this.data_final_desconto = data_final_desconto;
     }
 
+    // GETTERS
+
     public int getIdDesconto_Desconto() {
         return id_desconto_pk;
     }
 
-    public void cadastrar(desconto desconto) throws SQLException {
+    public double getPorcentagem_desconto() {
+        return porcentagem_desconto;
+    }
 
-        String sql = """
-            INSERT INTO desconto (
-                porcentagem_desconto,
-                data_inicio_desconto,
-                data_final_desconto
-            )
-            VALUES (?, ?, ?)
-            """;
+    public LocalDate getData_inicio_desconto() {
+        return data_inicio_desconto;
+    }
 
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando =
-                conexao.prepareStatement(sql)
-        ) {
+    public LocalDate getData_final_desconto() {
+        return data_final_desconto;
+    }
 
-            comando.setDouble(
-                1, desconto.porcentagem_desconto
-            );
+    // SETTERS
 
-            comando.setDate(
-                2,
-                desconto.data_inicio_desconto == null
-                    ? null
-                    : Date.valueOf(desconto.data_inicio_desconto)
-            );
+    public void setIdDesconto_Desconto(int id_desconto_pk) {
+        this.id_desconto_pk = id_desconto_pk;
+    }
 
-            comando.setDate(
-                3,
-                desconto.data_final_desconto == null
-                    ? null
-                    : Date.valueOf(desconto.data_final_desconto)
-            );
+    public void setPorcentagem_desconto(
+        double porcentagem_desconto
+    ) {
+        this.porcentagem_desconto = porcentagem_desconto;
+    }
 
-            comando.executeUpdate();
-        }
+    public void setData_inicio_desconto(
+        LocalDate data_inicio_desconto
+    ) {
+        this.data_inicio_desconto = data_inicio_desconto;
+    }
+
+    public void setData_final_desconto(
+        LocalDate data_final_desconto
+    ) {
+        this.data_final_desconto = data_final_desconto;
     }
 }

@@ -1,14 +1,6 @@
-
 package com.spartacus.model;
 
-import com.spartacus.interfaces.INTERFACE_carro;
-import com.spartacus.db.ConexãoBD;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
-public class carro implements INTERFACE_carro {
+public class carro {
 
     private int id_carro_pk;
     private String modelo_carro;
@@ -34,74 +26,39 @@ public class carro implements INTERFACE_carro {
         return id_carro_pk;
     }
 
-    public void cadastrar(carro carro) throws SQLException {
-
-        String sql = """
-            INSERT INTO carro (
-                modelo_carro,
-                potenciaMotor_carro,
-                tipoMotor_carro,
-                numDeCilindros_carro
-            )
-            VALUES (?, ?, ?, ?)
-            """;
-
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
-
-            comando.setString(1, carro.modelo_carro);
-            comando.setDouble(2, carro.Potencia_motor);
-            comando.setString(3, carro.Tipo_motor);
-            comando.setInt(4, carro.NumDeCilindros_motor);
-
-            comando.executeUpdate();
-        }
+    public void setId_carro_pk(int id_carro_pk) {
+        this.id_carro_pk = id_carro_pk;
     }
 
-    public static Object ConsultarCarroPorID(int idCarro, String AtributoDesejado) {
+    public String getModelo_carro() {
+        return modelo_carro;
+    }
 
-        String sql = "SELECT * FROM carro WHERE id_carro_pk = ?";
+    public void setModelo_carro(String modelo_carro) {
+        this.modelo_carro = modelo_carro;
+    }
 
-        try (
-            Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
-        ) {
+    public double getPotencia_motor() {
+        return Potencia_motor;
+    }
 
-            comando.setInt(1, idCarro);
+    public void setPotencia_motor(double Potencia_motor) {
+        this.Potencia_motor = Potencia_motor;
+    }
 
-            try (ResultSet resultado = comando.executeQuery()) {
+    public String getTipo_motor() {
+        return Tipo_motor;
+    }
 
-                if (resultado.next()) {
+    public void setTipo_motor(String Tipo_motor) {
+        this.Tipo_motor = Tipo_motor;
+    }
 
-                    switch (AtributoDesejado) {
+    public int getNumDeCilindros_motor() {
+        return NumDeCilindros_motor;
+    }
 
-                        case "id_carro_pk":
-                            return resultado.getInt("id_carro_pk");
-
-                        case "modelo_carro":
-                            return resultado.getString("modelo_carro");
-
-                        case "potenciaMotor_carro":
-                            return resultado.getDouble("potenciaMotor_carro");
-
-                        case "tipoMotor_carro":
-                            return resultado.getString("tipoMotor_carro");
-
-                        case "numDeCilindros_carro":
-                            return resultado.getInt("numDeCilindros_carro");
-
-                        default:
-                            return null;
-                    }
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return null;
+    public void setNumDeCilindros_motor(int NumDeCilindros_motor) {
+        this.NumDeCilindros_motor = NumDeCilindros_motor;
     }
 }

@@ -1,8 +1,18 @@
 package com.spartacus.interfaces;
 
-import java.sql.SQLException;
-import com.spartacus.model.desconto;
+import java.time.LocalDate;
 
 public interface INTERFACE_desconto {
-    public void cadastrar(desconto desconto) throws SQLException;
+
+    // GETTERS
+    int getIdDesconto_Desconto();
+    double getPorcentagem_desconto();
+    LocalDate getData_inicio_desconto();
+    LocalDate getData_final_desconto();
+
+    // SETTERS
+    void setIdDesconto_Desconto(int id_desconto_pk);
+    void setPorcentagem_desconto(double porcentagem_desconto);
+    void setData_inicio_desconto(LocalDate data_inicio_desconto);
+    void setData_final_desconto(LocalDate data_final_desconto);
 }

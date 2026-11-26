@@ -9,7 +9,7 @@
 </head>
 <body>
     <div id="DivPrincipal" class="DivPrincipal">
-        <div id="DivFundo" class="DivFundo"></div>
+        <div id="DivFundo" class="DivFundo" onclick="CliqueFundo()"></div>
         <div id="DivCabeçario" class="DivCabeçario">
             <img id="DivLogoCabeçario" class="DivLogoCabeçario" src="/imagens/Spartacus_Logo.png">
             <p id="ParagrafoTituloCabeçario" class="ParagrafoTituloCabeçario"">Spartacus</p>
@@ -18,14 +18,65 @@
                 <div id="DivDetalhe_2" class="DivDetalhe_2"></div>
                 <div id="DivDetalhe_3" class="DivDetalhe_3"></div>
             </div>
-            <div id="DivUsuario" class="DivUsuario" style="background-image: url('/imagens/Usuario.png');" onclick="AbreLogin()"></div>
-            <div id="DivMenu" class="DivMenu">
-                <div id="DivMenuCabeçario" class="DivMenuCabeçario">MENU</div>
-                <div id="DivMenuOfertas" class="DivMenuOpçao">Ofertas</div>
-                <div id="DivMenuComprar" class="DivMenuOpçao">Comprar</div>
-                <div id="DivMenuLocar" class="DivMenuOpçao">Locar</div>
-                <div id="DivMenuAjuda" class="DivMenuOpçao">Ajuda</div>
+            <div id="DivUsuarioContainer" class="DivUsuarioContainer">
+
+                <div id="DivPesquisa" class="DivPesquisa"
+                    onclick="AbrirPesquisa()">
+                    <i data-lucide="search"></i>
+                </div>
+
+                <div id="DivUsuario" class="DivUsuario" style="background-image: url('imagens/Usuario.png');"></div>
+                <p id="ParagrafoNomeUsuario" class="ParagrafoNomeUsuario"></p>
             </div>
+            <div id="DivMenu" class="DivMenu">
+                <div id="DivMenuCabeçario" class="DivMenuCabeçario">
+                    MENU
+                </div>
+            
+                <div id="DivMenuOfertas" class="DivMenuOpçao"
+                     onclick="IrParaOfertas()">
+                    <i data-lucide="tag"></i>
+                    <span>Ofertas</span>
+                </div>
+            
+                <div id="DivMenuCategorias" class="DivMenuOpçao"
+                     onclick="IrParaCategorias()">
+                    <i data-lucide="car-front"></i>
+                    <span>Categorias</span>
+                </div>
+            
+                <div id="DivMenuSobre" class="DivMenuOpçao"
+                     onclick="Biografia(0)">
+                    <i data-lucide="info"></i>
+                    <span>Sobre a Spartacus</span>
+                </div>
+            
+                <div id="DivMenuCreditos" class="DivMenuOpçao"
+                     onclick="IrParaCreditos()">
+                    <i data-lucide="scroll-text"></i>
+                    <span>Créditos</span>
+                </div>
+            </div>
+            <div id="DivJanelaPesquisa" class="DivJanelaPesquisa">
+
+        <div class="DivCabecalhoPesquisa">
+            <i data-lucide="search"></i>
+
+            <input
+                type="text"
+                id="InputPesquisaCarro"
+                placeholder="Pesquisar veículos..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div id="DivResultadosPesquisa" class="DivResultadosPesquisa">
+            <p class="MensagemPesquisa">
+                Digite o modelo do veículo para pesquisar.
+            </p>
+        </div>
+
+</div>
         </div>
         
         <div id="DivLogin" class="DivLogin">
@@ -87,7 +138,7 @@
         <div id="DivInicial" class="DivInicial" style="background-image: url('/imagens/ImagemInicial.png');">
             <p id="ParagrafoTextoUm" class="ParagrafoTextoUm">Bem Vindo<br>à Era<br>Spartacus!</p>
             <p id="ParagrafoTextoDois" class="ParagrafoTextoDois">De dentro de um Spartacus,<br>cada paisagem tem um novo significado!</p>
-            <div id="DivSaibaMais" class="DivSaibaMais">SAIBA MAIS</div>
+            <div id="DivSaibaMais" class="DivSaibaMais" onclick="Biografia(1)">SAIBA MAIS</div>
             <p id="ParagrafoOfertas" class="ParagrafoOfertas">Conheça as novidades Spartacus ▼</p>
             <img id="DivPromoUm" class="DivPromoUm" src="/imagens/Promo1.png">
             <img id="DivPromoDois" class="DivPromoDois" src="/imagens/Promo2.png">
@@ -225,56 +276,95 @@
         <div id="DivOfertas" class="DivOfertas">
             <div id="DivOfertaUm" class="DivOfertaExibida">
                 <div id="DivImagemCarro_Oferta1" class="DivImagemCarro_Oferta" style="background-image: url('./imagens/Carro3.jpg');"></div>
-                <p id="ParagrafoModeloCarro1" class="ParagrafoModeloCarro">TORO FREEDOM TURBO 270 FLEX AT6 2027</p>
-                <p id="ParagrafoPreçoNormal_Carro1" class="ParagrafoPreçoNormal">De R$ 177.490,00</p>
-                <p id="ParagrafoPreçoDesconto_Carro1" class="ParagrafoPreçoDesconto">POR R$ 148.200,00</p>
+                <p id="ParagrafoModeloCarro1" class="ParagrafoModeloCarro"></p>
+                <p id="ParagrafoPreçoNormal_Carro1" class="ParagrafoPreçoNormal"></p>
+                <p id="ParagrafoPreçoDesconto_Carro1" class="ParagrafoPreçoDesconto"></p>
                 <div id="Divlinha1" class="Divlinha">
                     <p class="ParagrafoSLOGAN">IMPERDIVEL</p>
                 </div>
-                <div id="DivVenhaVer1" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro')">Detalhes</div>
+                <div id="DivVenhaVer1" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro', 1); PersonalizaDetalhes(1)">Detalhes</div>
             </div>
             <div id="DivOfertaDois" class="DivOfertaExibida">
                 <div id="DivImagemCarro_Oferta2" class="DivImagemCarro_Oferta" style="background-image: url('./imagens/Carro4.jpg');"></div>
-                <p id="ParagrafoModeloCarro2" class="ParagrafoModeloCarro">FASTBACK IMPETUS TURBO 200 FLEX CVT</p>
-                <p id="ParagrafoPreçoNormal_Carro2" class="ParagrafoPreçoNormal">De R$ 174.490,00</p>
-                <p id="ParagrafoPreçoDesconto_Carro2" class="ParagrafoPreçoDesconto">POR R$ 154.490,00</p>
+                <p id="ParagrafoModeloCarro2" class="ParagrafoModeloCarro"></p>
+                <p id="ParagrafoPreçoNormal_Carro2" class="ParagrafoPreçoNormal"></p>
+                <p id="ParagrafoPreçoDesconto_Carro2" class="ParagrafoPreçoDesconto"></p>
                 <div id="Divlinha2" class="Divlinha">
                     <p class="ParagrafoSLOGAN">PREÇO ÚNICO</p>
                 </div>
-                <div id="DivVenhaVer2" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro')">Detalhes</div>
+                <div id="DivVenhaVer2" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro', 2); PersonalizaDetalhes(2)">Detalhes</div>
             </div>
             <div id="DivOfertaTres" class="DivOfertaExibida">
                 <div id="DivImagemCarro_Oferta3" class="DivImagemCarro_Oferta" style="background-image: url('./imagens/Carro5.jpg');"></div>
-                <p id="ParagrafoModeloCarro3" class="ParagrafoModeloCarro">FASTBACK LIMITED EDITION TURBO 200 FLEX CVT</p>
-                <p id="ParagrafoPreçoNormal_Carro3" class="ParagrafoPreçoNormal">De R$ 155.490,00</p>
-                <p id="ParagrafoPreçoDesconto_Carro3" class="ParagrafoPreçoDesconto">POR R$ 144.990,00</p>
+                <p id="ParagrafoModeloCarro3" class="ParagrafoModeloCarro"></p>
+                <p id="ParagrafoPreçoNormal_Carro3" class="ParagrafoPreçoNormal"></p>
+                <p id="ParagrafoPreçoDesconto_Carro3" class="ParagrafoPreçoDesconto"></p>
                 <div id="Divlinha3" class="Divlinha">
                     <p class="ParagrafoSLOGAN">OPORTUNIDADE</p>
                 </div>
-                <div id="DivVenhaVer3" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro')">Detalhes</div>
+                <div id="DivVenhaVer3" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro', 3); PersonalizaDetalhes(3)">Detalhes</div>
             </div>
             <div id="DivOfertaQuatro" class="DivOfertaExibida">
                 <div id="DivImagemCarro_Oferta4" class="DivImagemCarro_Oferta" style="background-image: url('./imagens/Carro6.jpg');"></div>
-                <p id="ParagrafoModeloCarro4" class="ParagrafoModeloCarro">TITANO RANCH MULTIJET TURBODIESEL AT 4X4</p>
-                <p id="ParagrafoPreçoNormal_Carro4" class="ParagrafoPreçoNormal">De R$ 290.490,00</p>
-                <p id="ParagrafoPreçoDesconto_Carro4" class="ParagrafoPreçoDesconto">POR R$ 208.190,00</p>
+                <p id="ParagrafoModeloCarro4" class="ParagrafoModeloCarro"></p>
+                <p id="ParagrafoPreçoNormal_Carro4" class="ParagrafoPreçoNormal"></p>
+                <p id="ParagrafoPreçoDesconto_Carro4" class="ParagrafoPreçoDesconto"></p>
                 <div id="Divlinha4" class="Divlinha">
                     <p class="ParagrafoSLOGAN">TAXA ZERO</p>
                 </div>
-                <div id="DivVenhaVer4" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro')">Detalhes</div>
+                <div id="DivVenhaVer4" class="DivVenhaVer" onclick="MudaTela('TelaDetalheCarro', 4); PersonalizaDetalhes(4)">Detalhes</div>
             </div>
         </div>
         <div id="DivContato" class="DivContato" onclick="window.open('https://wa.me/5541995224749')">
             <p id="ParagrafoContato" class="ParagrafoContato">CONTATO</p>
             <div id="DivLogoWhatsApp" class="DivLogoWhatsApp" style="background-image: url('./imagens/LogoWhatsApp.png');"></div>
         </div>
-        <div id="DivRodapé" class="DivRodapé">
+
+    <div class="ParagrafoBiografia" id="ParagrafoBiografia">
+        <p class="ParagrafoTituloBiografia">Sobre Spartacus</p>
+        <p id="ParagrafoBiografia1">
+            Há mais de 50 anos, a <strong>Spartacus</strong> atua no mercado automotivo,
+            construindo uma trajetória baseada em qualidade, confiança e compromisso
+            com seus clientes. Desde sua fundação, a empresa tem como propósito oferecer
+            veículos selecionados para compra e locação, buscando atender diferentes
+            necessidades com segurança, praticidade e excelência. Ao longo das décadas,
+            a Spartacus acompanhou as transformações do setor automotivo, sempre buscando
+            aprimorar seus serviços e proporcionar uma experiência cada vez melhor para
+            quem procura um veículo para o dia a dia, para viagens, para o trabalho ou
+            para momentos especiais. Essa experiência adquirida ao longo dos anos
+            tornou-se parte fundamental da identidade da empresa e de sua relação com
+            seus clientes.
+        </p>
+        <p id="ParagrafoBiografia2">
+            Atualmente, a <strong>Spartacus</strong> une a experiência de sua história
+            com uma visão moderna do mercado, oferecendo opções de compra e locação
+            para diferentes perfis e necessidades. Nosso objetivo é tornar a escolha
+            de um veículo um processo simples, transparente e seguro, desde a busca
+            pelo modelo ideal até a conclusão do negócio. Acreditamos que um carro
+            representa muito mais do que um meio de transporte: ele faz parte da rotina,
+            dos planos e das conquistas de cada pessoa. Por isso, trabalhamos para
+            oferecer veículos de qualidade e um atendimento que valorize cada cliente.
+            Com décadas de experiência e um olhar voltado para o futuro, a Spartacus
+            continua sua trajetória com o compromisso de oferecer confiança, qualidade
+            e uma experiência diferenciada no mercado automotivo.
+        </p>
+    </div>
+
+    <div id="DivRodapé" class="DivRodapé">
             <div id="DivVoltaParaTopo" class="DivVoltaParaTopo" onclick="VoltaTopo()">𖤂 Voltar para o topo</div>
             <div id="DivLogoRodape" class="DivLogoRodape" style="background-image: url('./imagens/LogoLogin.png');"></div>
         </div>
     </div>
-    <script src="/SCRIPTS/script_ControlaElementosComplexos.js" defer></script>
+    <script src="/SCRIPTS/script_TelaPrincipal.js" defer></script>
+    <script src="/SCRIPTS/script_Rotas.js" defer></script>
+    <script src="/SCRIPTS/script_Login.js" defer></script>
+    <script src="/SCRIPTS/script_Pesquisa.js" defer></script>
+    <script src="/SCRIPTS/script_Contato.js" defer></script>
     <script src="/SCRIPTS/script_ControlaElementosSimples.js" defer></script>
-    <script src="/SCRIPTS/script_EntradaDeDados.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>

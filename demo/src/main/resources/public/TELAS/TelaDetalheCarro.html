@@ -38,39 +38,70 @@
             <p id="ParagrafoRecepçao" class="ParagrafoRecepçao">
                 Bem-vindo à sua área, <strong>Spartacus</strong>!<br><br>
                 
-                • <strong>Avalie</strong> veículos<br>
-                • <strong>Compre</strong> veículos<br>
-                • <strong>Loque</strong> veículos
+                • <strong>Avaliar</strong> veículos<br>
+                • <strong>Comprar</strong> veículos<br>
+                • <strong>Locar</strong> veículos
             </p>
             <div id="DivInputs" class="DivInputs">
                 <div id="DivNome" class="DivNome">
-                    <input type="text" id="InputTextoNomeLogin">
+                    <input 
+                        type="text" 
+                        id="InputTextoNomeLogin" 
+                        autocomplete="name"
+                    >
                     <p id="ParagrafoNome" class="ParagrafoNome">Nome</p>
                 </div>
                 <div id="DivEmail" class="DivEmail">
-                    <input type="text" id="InputTextoEmailLogin">
+                    <input 
+                        type="email" 
+                        id="InputTextoEmailLogin"
+                        autocomplete="email"
+                    >
                     <p id="ParagrafoEmail" class="ParagrafoEmail">Email</p>
                 </div>
                 <div id="DivSenha" class="DivSenha">
-                    <input type="text" id="InputTextoSenhaLogin">
+                    <input 
+                        type="password" 
+                        id="InputTextoSenhaLogin"
+                        autocomplete="new-password"
+                    >
                     <p id="ParagrafoSenha" class="ParagrafoSenha">Senha</p>
                 </div>
                 <div id="DivCpf" class="DivCpf">
-                    <input type="text" id="InputTextoCpfLogin">
+                    <input 
+                        type="text" 
+                        id="InputTextoCpfLogin"
+                        name="cpf"
+                        autocomplete="off"
+                    >
                     <p id="ParagrafoCpf" class="ParagrafoCpf">CPF</p>
                 </div>
             </div>
-            <div id="DivBotaoEntrarLogin" class="DivBotaoEntrarLogin">Entrar</div>
+            <p id="ParagrafoErroLogin" class="ParagrafoErroLogin"></p>
+            <div id="DivBotaoEntrarLogin" class="DivBotaoEntrarLogin" onclick="VerificaInputLogin()">Entrar</div>
             <p id="ParagrafoNãoTenhoUmaConta" class="ParagrafoNãoTenhoUmaConta" onclick="MudaTela('TelaCadastro')">
                 Não tem uma conta? Cadastre-se!
             </p>
         </div>
         <div id="DivDetalhesImagem" class="DivDetalhesImagem"></div>
         <div id="DivOpçoesDetalhes" class="DivOpçoesDetalhes">
-            <div id="DivPrimaria" class="DivPrimaria">
-                <p id="ParagrafoModelo" class="ParagrafoModelo"></p>
+            <div class="DivPrimaria">
+
+                <div class="DivModeloDesconto">
+                
+                    <p id="ParagrafoModelo" class="ParagrafoModelo"></p>
+                
+                    <div id="DivDesconto">
+                        <p id="ParagrafoDesconto">-10%</p>
+                        <span>OFERTA ESPECIAL</span>
+                    </div>
+                
+                </div>
+            
                 <p id="ParagrafoAnoeCor" class="ParagrafoAnoeCor"></p>
+            
                 <p id="ParagrafoPreço" class="ParagrafoPreço"></p>
+            
             </div>
             <div id="DivSeparaçao" class="DivSeparaçao"></div>
             <div id="DivInformaçoes" class="DivInformaçoes">
@@ -96,14 +127,30 @@
             </div>
         </div>
         <div id="DivTenhoInteresse" class="DivTenhoInteresse">
-            <div id="DivBotaoComprar" class="DivBotaoComprar"">Comprar</div>
-            <div id="DivBotaoLocar" class="DivBotaoLocar">Locar</div>
+            <div
+                id="DivBotaoComprar"
+                class="DivBotaoComprar"
+                onclick="VerificaAcessoTela('TelaCompra')">
+
+                Comprar
+
+            </div>
+
+            <div
+                id="DivBotaoLocar"
+                class="DivBotaoLocar"
+                onclick="VerificaAcessoTela('TelaLocacao')">
+
+                Locar
+
+            </div>
             <p id="ParagrafoTenhoInteresse" class="ParagrafoTenhoInteresse">Tenho Interesse</p>
             <p id="ParagrafoMelhorForma" class="ParagrafoMelhorForma">Escolha a melhor forma de ter o seu</p>
         </div>
     </div>
     <script src="/SCRIPTS/script_ControlaElementosComplexos.js" defer></script>
     <script src="/SCRIPTS/script_ControlaElementosSimples.js" defer></script>
-    <script src="/SCRIPTS/script_EntradaDeDados.js" defer></script>
+    <script src="/SCRIPTS/script_Cadastro.js" defer></script>
+    <script src="/SCRIPTS/script_Login.js" defer></script>
 </body>
 </html>
