@@ -1,3 +1,4 @@
+
 package com.spartacus.dao;
 
 import com.spartacus.db.ConexãoBD;
@@ -8,13 +9,17 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 public class carroDAO {
 
-    public static void cadastrar(carro carro) throws SQLException {
+    // CADASTRAR CARRO
+    // Retorna o ID gerado pelo banco.
+
+    public static int cadastrar(carro carro) throws SQLException {
 
         String sql = """
             INSERT INTO carro (
@@ -28,7 +33,10 @@ public class carroDAO {
 
         try (
             Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
+            PreparedStatement comando = conexao.prepareStatement(
+                sql,
+                Statement.RETURN_GENERATED_KEYS
+            )
         ) {
 
             comando.setString(1, carro.getModelo_carro());
@@ -37,8 +45,109 @@ public class carroDAO {
             comando.setInt(4, carro.getNumDeCilindros_motor());
 
             comando.executeUpdate();
+
+            try (ResultSet chaves = comando.getGeneratedKeys()) {
+
+                if (chaves.next()) {
+                    return chaves.getInt(1);
+                }
+            }
+        }
+
+        throw new SQLException("Não foi possível obter o ID do carro cadastrado.");
+    }
+
+
+    // LISTAR TODOS OS CARROS
+
+    public static List<carro> ListarCarros() throws SQLException {
+
+        List<carro> Carros = new ArrayList<>();
+
+        String sql = """
+            SELECT *
+            FROM carro
+            ORDER BY modelo_carro
+            """;
+
+        try (
+            Connection conexao = ConexãoBD.conectar();
+            PreparedStatement comando = conexao.prepareStatement(sql);
+            ResultSet resultado = comando.executeQuery()
+        ) {
+
+            while (resultado.next()) {
+
+                carro Carro = new carro(
+                    resultado.getInt("id_carro_pk"),
+                    resultado.getString("modelo_carro"),
+                    resultado.getDouble("potenciaMotor_carro"),
+                    resultado.getString("tipoMotor_carro"),
+                    resultado.getInt("numDeCilindros_carro")
+                );
+
+                Carros.add(Carro);
+            }
+        }
+
+        return Carros;
+    }
+
+
+    // EDITAR CARRO
+    // Retorna a quantidade de linhas alteradas.
+
+    public static int EditarCarro(carro carro) throws SQLException {
+
+        String sql = """
+            UPDATE carro
+            SET
+                modelo_carro = ?,
+                potenciaMotor_carro = ?,
+                tipoMotor_carro = ?,
+                numDeCilindros_carro = ?
+            WHERE id_carro_pk = ?
+            """;
+
+        try (
+            Connection conexao = ConexãoBD.conectar();
+            PreparedStatement comando = conexao.prepareStatement(sql)
+        ) {
+
+            comando.setString(1, carro.getModelo_carro());
+            comando.setDouble(2, carro.getPotencia_motor());
+            comando.setString(3, carro.getTipo_motor());
+            comando.setInt(4, carro.getNumDeCilindros_motor());
+            comando.setInt(5, carro.getId_carro_pk());
+
+            return comando.executeUpdate();
         }
     }
+
+
+    // EXCLUIR CARRO
+    // Retorna a quantidade de linhas excluídas.
+
+    public static int ExcluirCarro(int idCarro) throws SQLException {
+
+        String sql = """
+            DELETE FROM carro
+            WHERE id_carro_pk = ?
+            """;
+
+        try (
+            Connection conexao = ConexãoBD.conectar();
+            PreparedStatement comando = conexao.prepareStatement(sql)
+        ) {
+
+            comando.setInt(1, idCarro);
+
+            return comando.executeUpdate();
+        }
+    }
+
+
+    // CONSULTAR CARRO POR ID
 
     public static Object ConsultarCarroPorID(
         int idCarro,
@@ -88,6 +197,9 @@ public class carroDAO {
         return null;
     }
 
+
+    // VERIFICAR CLIENTE EXISTENTE
+
     public static int VerificaClienteExistente(cliente cliente) {
 
         String sql = """
@@ -114,6 +226,9 @@ public class carroDAO {
             return -1;
         }
     }
+
+
+    // PESQUISAR CARROS DISPONÍVEIS
 
     public static List<Map<String, Object>> PesquisarCarros(String Pesquisa) {
 

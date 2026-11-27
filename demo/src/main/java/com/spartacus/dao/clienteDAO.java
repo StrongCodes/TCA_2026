@@ -37,6 +37,7 @@ public class clienteDAO {
         }
     }
 
+
     public static Object ConsultarClientePorID(
         int idCliente,
         String AtributoDesejado
@@ -87,44 +88,53 @@ public class clienteDAO {
         return null;
     }
 
+
     public static int VerificaClienteExistente(cliente cliente) {
-        
+
         String sql = """
             SELECT id_cliente_pk
             FROM cliente
             WHERE email_cliente = ?
                OR cpf_cliente = ?
             """;
-        
+
         try (
             Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
+            PreparedStatement comando =
+                conexao.prepareStatement(sql)
         ) {
-        
+
             comando.setString(1, cliente.getEmail_cliente());
             comando.setString(2, cliente.getCpf_cliente());
-        
+
             try (ResultSet resultado = comando.executeQuery()) {
+
                 return resultado.next() ? 1 : 0;
             }
-        
+
         } catch (SQLException e) {
+
             e.printStackTrace();
             return -1;
         }
     }
 
 
-    
     public static int AutenticarCliente(cliente cliente) {
-    
+
         String sql;
-    
-        if (cliente.getEmail_cliente() != null &&
-            !cliente.getEmail_cliente().isBlank() &&
+
+        boolean TemEmail =
+            cliente.getEmail_cliente() != null &&
+            !cliente.getEmail_cliente().isBlank();
+
+        boolean TemCpf =
             cliente.getCpf_cliente() != null &&
-            !cliente.getCpf_cliente().isBlank()) {
-            
+            !cliente.getCpf_cliente().isBlank();
+
+
+        if (TemEmail && TemCpf) {
+
             sql = """
                 SELECT id_cliente_pk
                 FROM cliente
@@ -132,19 +142,18 @@ public class clienteDAO {
                   AND cpf_cliente = ?
                   AND BINARY senha_cliente = BINARY ?
                 """;
-            
-        } else if (cliente.getEmail_cliente() != null &&
-                   !cliente.getEmail_cliente().isBlank()) {
-                
+
+        } else if (TemEmail) {
+
             sql = """
                 SELECT id_cliente_pk
                 FROM cliente
                 WHERE email_cliente = ?
                   AND BINARY senha_cliente = BINARY ?
                 """;
-                
+
         } else {
-        
+
             sql = """
                 SELECT id_cliente_pk
                 FROM cliente
@@ -152,46 +161,43 @@ public class clienteDAO {
                   AND BINARY senha_cliente = BINARY ?
                 """;
         }
-    
+
+
         try (
             Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando = conexao.prepareStatement(sql)
+            PreparedStatement comando =
+                conexao.prepareStatement(sql)
         ) {
-        
-            if (cliente.getEmail_cliente() != null &&
-                !cliente.getEmail_cliente().isBlank() &&
-                cliente.getCpf_cliente() != null &&
-                !cliente.getCpf_cliente().isBlank()) {
-                
+
+            if (TemEmail && TemCpf) {
+
                 comando.setString(1, cliente.getEmail_cliente());
                 comando.setString(2, cliente.getCpf_cliente());
                 comando.setString(3, cliente.getSenha_cliente());
-                
-            } else if (cliente.getEmail_cliente() != null &&
-                       !cliente.getEmail_cliente().isBlank()) {
-                    
+
+            } else if (TemEmail) {
+
                 comando.setString(1, cliente.getEmail_cliente());
                 comando.setString(2, cliente.getSenha_cliente());
-                    
+
             } else {
-            
+
                 comando.setString(1, cliente.getCpf_cliente());
                 comando.setString(2, cliente.getSenha_cliente());
             }
-        
+
+
             try (ResultSet resultado = comando.executeQuery()) {
-            
+
                 return resultado.next()
                     ? resultado.getInt("id_cliente_pk")
                     : 0;
             }
-        
+
         } catch (SQLException e) {
-        
+
             e.printStackTrace();
             return -1;
         }
     }
-
-
 }

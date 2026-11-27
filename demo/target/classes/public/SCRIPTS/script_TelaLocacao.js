@@ -1,3 +1,4 @@
+// LÓGICA DE PEROSNALIZAR A TELA DE LOCAÇAO:
 
 let PrecoLocacao = 0;
 let PagamentoLocacao = null;
@@ -14,6 +15,10 @@ window.addEventListener("DOMContentLoaded", async () => {
     await PersonalizaTelaLocacao(id);
 
 });
+
+
+
+
 
 
 

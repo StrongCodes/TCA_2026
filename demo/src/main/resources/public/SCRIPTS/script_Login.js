@@ -126,156 +126,87 @@ function FechaLogin(){
     document.body.style.overflowY = "auto";
 }
 
+
 if (document.getElementById("InputTextoNomeLogin")) {
 
-    let sinalNome = 0;
+    const camposLogin = [
+        {
+            input: "InputTextoNomeLogin",
+            rotulo: "ParagrafoNome",
+            placeholder: "Seu nome completo"
+        },
+        {
+            input: "InputTextoEmailLogin",
+            rotulo: "ParagrafoEmail",
+            placeholder: "seu@email.com"
+        },
+        {
+            input: "InputTextoSenhaLogin",
+            rotulo: "ParagrafoSenha",
+            placeholder: "Sua senha"
+        },
+        {
+            input: "InputTextoCpfLogin",
+            rotulo: "ParagrafoCpf",
+            placeholder: "000.000.000-00"
+        }
+    ];
 
-    document.getElementById("InputTextoNomeLogin").addEventListener("focus", function() {
+    camposLogin.forEach(campo => {
 
-        document.getElementById("ParagrafoNome").style.animation =
-            "AnimaçaoDoInputNomeClick 0.1s linear forwards";
+        const input = document.getElementById(campo.input);
+        const rotulo = document.getElementById(campo.rotulo);
 
-        sinalNome = 1;
-    });
+        if (!input || !rotulo) return;
 
-    document.getElementById("InputTextoNomeLogin").addEventListener("blur", function() {
+        const placeholderOriginal = input.placeholder;
 
-        if (sinalNome && document.getElementById("InputTextoNomeLogin").value.trim() === "") {
-            document.getElementById("ParagrafoNome").style.animation =
-                "AnimaçaoDoInputNomeSemClick 0.1s linear forwards";
+        input.addEventListener("focus", function() {
+
+            rotulo.classList.add("RotuloElevado");
+
+            input.placeholder = campo.placeholder;
+
+        });
+
+        input.addEventListener("blur", function() {
+
+            if (input.value.trim() === "") {
+
+                rotulo.classList.remove("RotuloElevado");
+
+            }
+
+            input.placeholder = placeholderOriginal;
+
+        });
+
+        // Mantém o rótulo elevado quando já existe conteúdo
+        input.addEventListener("input", function() {
+
+            if (input.value.trim() !== "") {
+
+                rotulo.classList.add("RotuloElevado");
+
+            } else if (document.activeElement !== input) {
+
+                rotulo.classList.remove("RotuloElevado");
+
+            }
+
+        });
+
+        // Verifica se o campo já possui conteúdo ao carregar
+        if (input.value.trim() !== "") {
+
+            rotulo.classList.add("RotuloElevado");
+
         }
 
     });
 
-    let sinalEmail = 0;
-
-    document.getElementById("InputTextoEmailLogin").addEventListener("focus", function() {
-
-        document.getElementById("ParagrafoEmail").style.animation =
-            "AnimaçaoDoInputEmailClick 0.1s linear forwards";
-        sinalEmail = 1;
-
-    });
-
-    document.getElementById("InputTextoEmailLogin").addEventListener("blur", function() {
-
-        if (sinalEmail && document.getElementById("InputTextoEmailLogin").value.trim() === "") {
-            document.getElementById("ParagrafoEmail").style.animation =
-                "AnimaçaoDoInputEmailSemClick 0.1s linear forwards";
-        }
-    });
-
-    let sinalSenha = 0;
-
-    document.getElementById("InputTextoSenhaLogin").addEventListener("focus", function() {
-
-        document.getElementById("ParagrafoSenha").style.animation =
-            "AnimaçaoDoInputSenhaClick 0.1s linear forwards";
-
-        sinalSenha = 1
-    });
-
-    document.getElementById("InputTextoSenhaLogin").addEventListener("blur", function() {
-
-        if (sinalSenha && document.getElementById("InputTextoSenhaLogin").value.trim() === "") {
-            document.getElementById("ParagrafoSenha").style.animation =
-                "AnimaçaoDoInputSenhaSemClick 0.1s linear forwards";
-        }
-
-    });
-
-    let sinalCpf = 0;
-
-    document.getElementById("InputTextoCpfLogin").addEventListener("focus", function() {
-
-        document.getElementById("ParagrafoCpf").style.animation =
-            "AnimaçaoDoInputCpfClick 0.1s linear forwards";
-
-        sinalCpf = 1;
-    });
-
-    document.getElementById("InputTextoCpfLogin").addEventListener("blur", function() {
-
-        if (sinalCpf && document.getElementById("InputTextoCpfLogin").value.trim() === "") {
-            document.getElementById("ParagrafoCpf").style.animation =
-                "AnimaçaoDoInputCpfSemClick 0.1s linear forwards";
-        }
-
-    });
-
-    let inputNome = document.getElementById("InputTextoNomeLogin");
-
-    let placeholderNomeOriginal = inputNome.placeholder;
-
-    inputNome.addEventListener("focus", function(){
-
-        setTimeout(() =>{
-            this.placeholder = "Seu nome completo";
-        }, 50)
-
-    });
-
-    inputNome.addEventListener("blur", function(){
-
-        this.placeholder = placeholderNomeOriginal;
-
-    });
-
-    let input = document.getElementById("InputTextoEmailLogin");
-
-    let placeholderOriginal = input.placeholder;
-
-    input.addEventListener("focus", function(){
-
-        setTimeout(() =>{
-            this.placeholder = "seu@email.com";
-        }, 50)
-    });
-
-
-    input.addEventListener("blur", function(){
-        this.placeholder = placeholderOriginal;
-    });
-
-
-
-    let inputSenha = document.getElementById("InputTextoSenhaLogin");
-
-    let placeholderSenhaOriginal = inputSenha.placeholder;
-
-
-    inputSenha.addEventListener("focus", function(){
-
-        setTimeout(() =>{
-            this.placeholder = "Sua senha";
-        }, 50)
-
-    });
-
-    inputSenha.addEventListener("blur", function(){
-
-        this.placeholder = placeholderSenhaOriginal;
-
-    });
-
-    let inputCpf = document.getElementById("InputTextoCpfLogin");
-
-    let placeholderCpfOriginal = inputCpf.placeholder;
-
-    inputCpf.addEventListener("focus", function(){
-
-        setTimeout(() =>{
-            this.placeholder = "000.000.000-00";
-        }, 50)
-
-    });
-
-    inputCpf.addEventListener("blur", function(){
-
-        this.placeholder = placeholderCpfOriginal;
-
-    });
 }
+
 
 async function AtualizaUsuarioCabecario() {
 

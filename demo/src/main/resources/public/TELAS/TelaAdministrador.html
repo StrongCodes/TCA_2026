@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPARTACUS | Painel Administrativo</title>
+    <link rel="stylesheet" href="/STYLES/style_TelaAdministrador.css">
+</head>
+<body>
+    <div id="DivPainelAdministrador" class="DivPainelAdministrador">
+
+        <aside id="MenuLateralAdministrador" class="MenuLateralAdministrador">
+            <div class="CabecalhoMenuAdministrador">
+                <div class="MarcaAdministrador">
+                    <img src="/imagens/Spartacus_Logo.png" alt="Logo Spartacus">
+                    <p>Spartacus</p>
+                </div>
+                <p class="SubtituloMarca">PAINEL ADMINISTRATIVO</p>
+            </div>
+
+            <nav class="NavegacaoAdministrador">
+                <button class="OpcaoMenu ativa" data-area="carros" onclick="AbrirAreaAdministrador('carros')">
+                    <span class="IconeMenu">▣</span> CARROS
+                </button>
+
+                <button class="OpcaoMenu" data-area="disponiveis" onclick="AbrirAreaAdministrador('disponiveis')">
+                    <span class="IconeMenu">▣</span> DISPONÍVEIS
+                </button>
+
+                <button class="OpcaoMenu" data-area="descontos" onclick="AbrirAreaAdministrador('descontos')">
+                    <span class="IconeMenu">%</span> DESCONTOS
+                </button>
+
+                <button class="OpcaoMenu" data-area="registros" onclick="AbrirAreaAdministrador('registros')">
+                    <span class="IconeMenu">▤</span> REGISTROS
+                </button>
+            </nav>
+
+            <div class="RodapeMenuAdministrador">
+                <div class="IdentificacaoAdministrador">
+                    <span class="BolinhaAdministrador"></span>
+
+                    <div>
+                        <p class="NomeAdministrador" id="NomeAdministrador">Administrador</p>
+                        <p class="LegendaAdministrador">Acesso administrativo</p>
+                    </div>
+                </div>
+
+                <button class="BotaoSair" onclick="SairPainelAdministrador()">
+                    ↪ SAIR
+                </button>
+            </div>
+        </aside>
+
+        <main class="ConteudoAdministrador">
+
+            <header class="CabecalhoConteudo">
+                <div>
+                    <p class="IdentificadorPagina">SPARTACUS / ADMINISTRAÇÃO</p>
+
+                    <h1 id="TituloAreaAdministrador">CARROS</h1>
+
+                    <p id="DescricaoAreaAdministrador" class="DescricaoArea">
+                        Gerencie os modelos cadastrados no sistema.
+                    </p>
+                </div>
+
+                <div class="SeloPainel">
+                    PAINEL ADMINISTRATIVO
+                </div>
+            </header>
+
+            <section id="ConteudoAreaAdministrador" class="ConteudoAreaAdministrador">
+
+                <div class="CabecalhoSecao">
+                    <div>
+                        <h2 id="TituloListaAdministrador">
+                            Veículos cadastrados
+                        </h2>
+
+                        <p id="DescricaoListaAdministrador">
+                            Consulte e gerencie os modelos da loja.
+                        </p>
+                    </div>
+
+                    <button
+                        id="BotaoCadastrarAdministrador"
+                        class="BotaoPrincipal"
+                        onclick="AcaoCadastrarAdministrador()"
+                    >
+                        + CADASTRAR CARRO
+                    </button>
+                </div>
+
+                <div class="PainelTabela">
+
+                    <div class="EstadoInicial">
+                        <span class="EstadoInicialIcone">▣</span>
+
+                        <h3 id="EstadoInicialTitulo">
+                            Área de carros
+                        </h3>
+
+                        <p id="EstadoInicialTexto">
+                            A estrutura do painel está pronta. A próxima etapa é conectar esta área às consultas e operações do banco de dados.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="/SCRIPTS/script_TelaAdministrador.js" defer></script>
+
+</body>
+</html>

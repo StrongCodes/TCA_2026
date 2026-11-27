@@ -2,14 +2,16 @@ package com.spartacus.model;
 
 import com.spartacus.interfaces.INTERFACE_carroDisponivel;
 
+import java.math.BigDecimal;
+
 public class carroDisponivel extends carro implements INTERFACE_carroDisponivel {
 
     private int ano_carro;
     private String cor_carro;
     private boolean Disponibilidade_carro;
     private Integer id_desconto_pk;
-    private float nota_carroDisponivel;
-    private float preco_carroDisponivel;
+    private BigDecimal preco_carroDisponivel;
+
 
     public carroDisponivel(
         int id_carro_pk,
@@ -21,9 +23,9 @@ public class carroDisponivel extends carro implements INTERFACE_carroDisponivel 
         String cor_carro,
         boolean Disponibilidade_carro,
         Integer id_desconto_pk,
-        float nota_carroDisponivel,
-        float preco_carroDisponivel
+        BigDecimal preco_carroDisponivel
     ) {
+
         super(
             id_carro_pk,
             modelo_carro,
@@ -36,9 +38,9 @@ public class carroDisponivel extends carro implements INTERFACE_carroDisponivel 
         this.cor_carro = cor_carro;
         this.Disponibilidade_carro = Disponibilidade_carro;
         this.id_desconto_pk = id_desconto_pk;
-        this.nota_carroDisponivel = nota_carroDisponivel;
         this.preco_carroDisponivel = preco_carroDisponivel;
     }
+
 
     // GETTERS
 
@@ -58,13 +60,10 @@ public class carroDisponivel extends carro implements INTERFACE_carroDisponivel 
         return id_desconto_pk;
     }
 
-    public float getNota_carroDisponivel() {
-        return nota_carroDisponivel;
-    }
-
-    public float getPreco_carroDisponivel() {
+    public BigDecimal getPreco_carroDisponivel() {
         return preco_carroDisponivel;
     }
+
 
     // SETTERS
 
@@ -84,11 +83,7 @@ public class carroDisponivel extends carro implements INTERFACE_carroDisponivel 
         this.id_desconto_pk = id_desconto_pk;
     }
 
-    public void setNota_carroDisponivel(float nota_carroDisponivel) {
-        this.nota_carroDisponivel = nota_carroDisponivel;
-    }
-
-    public void setPreco_carroDisponivel(float preco_carroDisponivel) {
+    public void setPreco_carroDisponivel(BigDecimal preco_carroDisponivel) {
         this.preco_carroDisponivel = preco_carroDisponivel;
     }
 }

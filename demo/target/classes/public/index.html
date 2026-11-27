@@ -12,7 +12,7 @@
         <div id="DivFundo" class="DivFundo" onclick="CliqueFundo()"></div>
         <div id="DivCabeçario" class="DivCabeçario">
             <img id="DivLogoCabeçario" class="DivLogoCabeçario" src="/imagens/Spartacus_Logo.png">
-            <p id="ParagrafoTituloCabeçario" class="ParagrafoTituloCabeçario"">Spartacus</p>
+            <p id="ParagrafoTituloCabeçario" class="ParagrafoTituloCabeçario">Spartacus</p>
             <div id="DivBotaoMenu" class="DivBotaoMenu" onclick="Menu()">
                 <div id="DivDetalhe_1" class="DivDetalhe_1"></div>
                 <div id="DivDetalhe_2" class="DivDetalhe_2"></div>
@@ -75,14 +75,29 @@
                 Digite o modelo do veículo para pesquisar.
             </p>
         </div>
-
-</div>
+    </div>
         </div>
-        
         <div id="DivLogin" class="DivLogin">
             <div id="DivFechaLogin" class="DivFechaLogin" onclick="FechaLogin()">
                 <div id="DivDetalheLoginUm" class="DivDetalheLoginUm"></div>
                 <div id="DivDetalheLoginDois" class="DivDetalheLoginDois"></div>
+            </div>
+            <div id="DivTipoLogin" class="DivTipoLogin">
+
+                <span>CLIENTE</span>
+
+                <button
+                    type="button"
+                    id="BotaoAlternarLogin"
+                    class="BotaoAlternarLogin"
+                    onclick="AlternarTipoLogin()"
+                    aria-label="Alternar tipo de login"
+                >
+                    <span id="IndicadorTipoLogin" class="IndicadorTipoLogin"></span>
+                </button>
+            
+                <span>ADMIN</span>
+            
             </div>
             <div id="DivLogoLogin" class="DivLogoLogin" style="background-image: url('/imagens/LogoLogin.png');"></div>
             <p id="DivTituloLogin" class="DivTituloLogin">SPARTACUS ID</p>
@@ -129,7 +144,13 @@
                 </div>
             </div>
             <p id="ParagrafoErroLogin" class="ParagrafoErroLogin"></p>
-            <div id="DivBotaoEntrarLogin" class="DivBotaoEntrarLogin" onclick="VerificaInputLogin()">Entrar</div>
+            <div
+                id="DivBotaoEntrarLogin"
+                class="DivBotaoEntrarLogin"
+                onclick="VerificaLoginSelecionado()"
+            >
+                Entrar
+            </div>
             <p id="ParagrafoNãoTenhoUmaConta" class="ParagrafoNãoTenhoUmaConta" onclick="MudaTela('TelaCadastro')">
                 Não tem uma conta? Cadastre-se!
             </p>
@@ -351,16 +372,51 @@
     </div>
 
     <div id="DivRodapé" class="DivRodapé">
-            <div id="DivVoltaParaTopo" class="DivVoltaParaTopo" onclick="VoltaTopo()">𖤂 Voltar para o topo</div>
-            <div id="DivLogoRodape" class="DivLogoRodape" style="background-image: url('./imagens/LogoLogin.png');"></div>
-        </div>
+
+    <div id="DivVoltaParaTopo" class="DivVoltaParaTopo" onclick="VoltaTopo()">
+        𖤂 Voltar para o topo
     </div>
+
+    <div id="DivLogoRodape" class="DivLogoRodape"
+         style="background-image: url('./imagens/LogoLogin.png');">
+    </div>
+
+    <div id="DivCreditos" class="DivCreditos">
+
+        <p class="TituloCreditos">CRÉDITOS</p>
+
+        <p class="TextoCreditos">
+            Este projeto foi desenvolvido como parte do
+            <strong>Trabalho de Conclusão Anual (TCA)</strong> do
+            <strong>Instituto Federal do Paraná – Campus Paranaguá</strong>.
+        </p>
+
+        <p class="TextoCreditos">
+            O projeto tem como objetivo aplicar, na prática, conhecimentos
+            e conceitos de <strong>Programação Orientada a Objetos</strong>,
+            <strong>Engenharia de Software</strong> e
+            <strong>Banco de Dados</strong>, integrando esses conhecimentos
+            no desenvolvimento do sistema <strong>SPARTACUS</strong>.
+        </p>
+
+        <p class="TextoCreditos">
+            Idealizado, organizado e desenvolvido por
+            <strong>Miguel Lino Souza Forte</strong> e
+            <strong>Tiago Lucas Kruger Soares da Costa</strong>.
+        </p>
+
+        <p class="RodapeCreditos">
+            IFPR – Campus Paranaguá · TCA – 2026 · Projeto SPARTACUS
+        </p>
+    </div>
+</div>
     <script src="/SCRIPTS/script_TelaPrincipal.js" defer></script>
     <script src="/SCRIPTS/script_Rotas.js" defer></script>
-    <script src="/SCRIPTS/script_Login.js" defer></script>
     <script src="/SCRIPTS/script_Pesquisa.js" defer></script>
     <script src="/SCRIPTS/script_Contato.js" defer></script>
-    <script src="/SCRIPTS/script_ControlaElementosSimples.js" defer></script>
+    <script src="/SCRIPTS/script_Menu.js" defer></script>
+    <script src="/SCRIPTS/script_Login.js" defer></script>
+    <script src="/SCRIPTS/script_LoginAdministrador.js" defer></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>

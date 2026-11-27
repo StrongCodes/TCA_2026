@@ -5,327 +5,342 @@ body{
     overflow-x: hidden;
 }
 
-.DivLogin{
+
+
+/* PAINEL DE LOGIN */
+
+.DivLogin {
     display: none;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
-    width: 27%;
-    height: 650px;
-    background-color: rgb(239, 239, 232);
-    position: fixed;
-    top: 0%;
-    z-index: 16;
-}
-
-.DivFechaLogin{
-    display: flex;
-    width: 25px;
-    height: 25px;
-    justify-content: center;
-    background-color: black;
-    border-radius: 50%;
     align-items: center;
-    position: absolute;
-    right: 1.5%;
-    top: 1%;
-}
+    justify-content: flex-start;
 
-.DivDetalheLoginUm{
-    display: flex;
+    width: 370px;
+    max-width: 92vw;
+    min-width: 0;
+
+    height: 100vh;
+    max-height: 100vh;
+
+    padding: 25px 20px;
+    box-sizing: border-box;
+
     background-color: rgb(239, 239, 232);
-    width: 50%;
-    height: 3px;
-    position: absolute;
-    transform: rotate(45deg);
-}
 
-.DivDetalheLoginDois{
-    display: flex;
-    background-color: rgb(239, 239, 232);
-    width: 50%;
-    height: 3px;
-    position: absolute;
-    transform: rotate(-45deg);
-}
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
 
-.DivLogoLogin{
-    display: flex;
-    width: 80px;
-    height: 80px;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: 5%;
-}
-
-.DivTituloLogin{
-    display: flex;
-    font-size: 30px;
-    font-weight: 900;
-    position: absolute;
-    top: 15%;
+    z-index: 16;
+    border-radius: 0;
     overflow-y: auto;
 }
 
-.ParagrafoRecepçao{
-    font-size: 17px;
-    font-style: italic;
+/* FECHAR */
+
+.DivFechaLogin {
+    display: flex;
+    width: 25px;
+    height: 25px;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: black;
+    border-radius: 50%;
+
     position: absolute;
-    top: 25%;
+    right: 12px;
+    top: 12px;
+
+    cursor: pointer;
+    z-index: 2;
 }
 
-::placeholder {
-    font-size: 12px;
-    font-family: Arial, sans-serif;
-    opacity: 0.7;
+.DivDetalheLoginUm,
+.DivDetalheLoginDois {
+    display: block;
+
+    width: 14px;
+    height: 2px;
+
+    background-color: white;
+
+    position: absolute;
+    border-radius: 2px;
 }
 
-.DivInputs{
+.DivDetalheLoginUm {
+    transform: rotate(45deg);
+}
+
+.DivDetalheLoginDois {
+    transform: rotate(-45deg);
+}
+
+/* SELETOR */
+
+.DivTipoLogin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    position: relative;
+    margin-top: 4px;
+    margin-bottom: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.BotaoAlternarLogin {
+    width: 46px;
+    height: 23px;
+    border: none;
+    border-radius: 20px;
+    background-color: #222;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.IndicadorTipoLogin {
+    width: 17px;
+    height: 17px;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    border-radius: 50%;
+    background-color: white;
+    transition: transform 0.3s;
+}
+
+.BotaoAlternarLogin.Administrador {
+    background-color: rgb(228, 4, 26);
+}
+
+.BotaoAlternarLogin.Administrador .IndicadorTipoLogin {
+    transform: translateX(23px);
+}
+
+/* LOGO */
+
+.DivLogoLogin {
+    display: flex;
+    width: 70px;
+    height: 70px;
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    top: auto;
+    margin-bottom: 8px;
+}
+
+/* TÍTULO */
+
+.DivTituloLogin {
+    display: block;
+    width: 100%;
+
+    font-size: 25px;
+    font-weight: 900;
+    text-align: center;
+
+    position: relative;
+    top: auto;
+    margin: 0 0 8px;
+}
+
+/* RECEPÇÃO */
+
+.ParagrafoRecepçao {
+    display: block;
+    width: 100%;
+
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.4;
+    text-align: center;
+
+    position: relative;
+    top: auto;
+    margin: 0 0 20px;
+}
+
+/* CAMPOS */
+
+.DivInputs {
     display: flex;
     flex-direction: column;
-    justify-content: left;
+    justify-content: center;
+
     width: 100%;
-    height: 40vh;
+    height: auto;
+
     position: relative;
-    top: 14%;
+    top: auto;
+
+    gap: 10px;
 }
 
-.DivNome{
+.DivNome,
+.DivEmail,
+.DivSenha,
+.DivCpf {
     display: flex;
     justify-content: center;
     align-items: center;
+
     width: 100%;
-    height: 20vh;
+    height: 48px;
+
     position: relative;
 }
 
-#InputTextoNomeLogin{
-    display: flex;
-    width: 80%;
-    height: 25px;
+#InputTextoNomeLogin,
+#InputTextoEmailLogin,
+#InputTextoSenhaLogin,
+#InputTextoCpfLogin {
+    width: 90%;
+    height: 35px;
+
+    padding: 0 12px;
+    box-sizing: border-box;
+
     border-radius: 5px;
     border: 2px solid gray;
-    padding: 0 15px;
+
     background-color: rgb(239, 239, 232);
-    position: absolute;
     outline: none;
-}
 
-.ParagrafoNome{
-    display: flex;
-    color: gray;
-    font-size: 15px;
-    background-color: rgb(239, 239, 232);
-    position: absolute;
-    left: 10%;
-}
-
-@keyframes AnimaçaoDoInputNomeClick{
-    from{
-        top: auto;
-    }    
-    to{
-        top: -10%;
-    }
-}
-
-@keyframes AnimaçaoDoInputNomeSemClick{
-    from{
-        top: -10%;
-    }    
-    to{
-        top: auto;
-    }
-}
-
-.DivEmail{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 20vh;
     position: relative;
 }
 
-#InputTextoEmailLogin{
-    display: flex;
-    width: 80%;
-    height: 25px;
-    border-radius: 5px;
-    border: 2px solid gray;
-    padding: 0 15px;
-    background-color: rgb(239, 239, 232);
-    position: absolute;
-    outline: none;
-}
 
-.ParagrafoEmail{
+/* RÓTULOS DOS INPUTS */
+
+.ParagrafoNome,
+.ParagrafoEmail,
+.ParagrafoSenha,
+.ParagrafoCpf {
     display: flex;
+
     color: gray;
-    font-size: 15px;
+    font-size: 14px;
+
     background-color: rgb(239, 239, 232);
+
     position: absolute;
-    left: 10%;
+    left: 7%;
+    top: 50%;
+
+    margin: 0;
+    padding: 0 4px;
+
+    transform: translateY(-50%);
+    transition: transform 0.15s ease;
+
+    pointer-events: none;
+    z-index: 2;
 }
 
-@keyframes AnimaçaoDoInputEmailClick{
-    from{
-        top: auto;
-    }    
-    to{
-        top: -10%;
-    }
+/* RÓTULO ELEVADO */
+
+.RotuloElevado {
+    transform: translateY(-50%) translateY(-21px) scale(0.9);
 }
 
-@keyframes AnimaçaoDoInputEmailSemClick{
-    from{
-        top: -10%;
-    }    
-    to{
-        top: auto;
-    }
-}
+/* ERRO */
 
-.DivSenha{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 20vh;
-    position: relative;
-}
-
-#InputTextoSenhaLogin{
-    display: flex;
-    width: 80%;
-    height: 25px;
-    border-radius: 5px;
-    border: 2px solid gray;
-    padding: 0 15px;
-    background-color: rgb(239, 239, 232);
-    position: absolute;
-    outline: none;
-}
-
-.ParagrafoSenha{
-    display: flex;
-    color: gray;
-    font-size: 15px;
-    background-color: rgb(239, 239, 232);
-    position: absolute;
-    left: 10%;
-}
-
-@keyframes AnimaçaoDoInputSenhaClick{
-    from{
-        top: auto;
-    }    
-    to{
-        top: -10%;
-    }
-}
-
-@keyframes AnimaçaoDoInputSenhaSemClick{
-    from{
-        top: -10%;
-    }    
-    to{
-        top: auto;
-    }
-}
-
-.DivCpf{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 20vh;
-    position: relative;
-}
-
-#InputTextoCpfLogin{
-    display: flex;
-    width: 80%;
-    height: 25px;
-    border-radius: 5px;
-    border: 2px solid gray;
-    padding: 0 15px;
-    background-color: rgb(239, 239, 232);
-    position: absolute;
-    outline: none;
-}
-
-.ParagrafoCpf{
-    display: flex;
-    color: gray;
-    font-size: 15px;
-    background-color: rgb(239, 239, 232);
-    position: absolute;
-    left: 10%;
-}
-
-@keyframes AnimaçaoDoInputCpfClick{
-    from{
-        top: auto;
-    }    
-    to{
-        top: -10%;
-    }
-}
-
-@keyframes AnimaçaoDoInputCpfSemClick{
-    from{
-        top: -10%;
-    }    
-    to{
-        top: auto;
-    }
-}
-
-.ParagrafoErroLogin{
+.ParagrafoErroLogin {
     display: none;
+
     color: red;
     font-weight: bold;
-    position: absolute;
-    bottom: 13.5%;
+    font-size: 12px;
+    text-align: center;
+
+    position: relative;
+    bottom: auto;
+
+    margin: 8px 0;
 }
 
-.DivBotaoEntrarLogin{
+/* BOTÃO ENTRAR */
+
+.DivBotaoEntrarLogin {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(228, 4, 26);
-    
+
+    background-color: rgb(228, 4, 26);
     color: white;
+
     font-weight: bold;
-    font-family: italic;
     font-size: 18px;
-    
-    width: 90%;
-    height: 5vh;
+
+    width: 100%;
+    height: 43px;
+
     border-radius: 5px;
 
-    position: absolute;
-    top: 85%;
+    position: relative;
+    top: auto;
+    bottom: auto;
+
+    margin-top: 22px;
+
     user-select: none;
+    cursor: pointer;
+
+    transition: transform 0.2s, background-color 0.2s;
 }
 
-.ParagrafoNãoTenhoUmaConta{
+.DivBotaoEntrarLogin:hover {
+    background-color: rgb(190, 0, 20);
+    transform: scale(1.02);
+}
+
+/* CADASTRO */
+
+.ParagrafoNãoTenhoUmaConta {
     display: flex;
+
     color: gray;
     font-weight: 900;
-    font-size: 15px;
-    position: absolute;
-    bottom: 4.5%;
+    font-size: 13px;
+
+    position: relative;
+    bottom: auto;
+
+    margin-top: 15px;
+    cursor: pointer;
 }
 
 .ParagrafoNãoTenhoUmaConta:hover {
     text-decoration: underline;
-    text-decoration-thickness: 3px;
     color: red;
 }
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .DivLogin {
+        width: 92vw;
+        min-height: 540px;
+    }
+
+    .DivTituloLogin {
+        font-size: 23px;
+    }
+}
+
 
 .DivPrincipal{
     display: flex;
@@ -576,7 +591,7 @@ body{
     display: flex;
     width: 100%;
     height: 55px;
-    background-color: rgb(239, 239, 232);;
+    background-color: rgb(239, 239, 232);
     justify-content: left;
     align-items: center;
     color: rgb(131, 130, 130);
@@ -1360,4 +1375,110 @@ body.PesquisaAberta .DivCabeçario {
 
 .DivPesquisa {
     margin-right: 15px;
+}
+
+
+.DivTipoLogin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.BotaoAlternarLogin {
+    width: 46px;
+    height: 23px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: #222;
+
+    position: relative;
+    cursor: pointer;
+
+    transition: background-color 0.3s;
+}
+
+.IndicadorTipoLogin {
+    width: 17px;
+    height: 17px;
+
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    border-radius: 50%;
+    background-color: white;
+
+    transition: transform 0.3s;
+}
+
+.BotaoAlternarLogin.Administrador {
+    background-color: rgb(228, 4, 26);
+}
+
+.BotaoAlternarLogin.Administrador .IndicadorTipoLogin {
+    transform: translateX(23px);
+}
+
+
+
+
+/* ============================= */
+/*          CRÉDITOS             */
+/* ============================= */
+
+.DivCreditos {
+    width: 65%;
+    margin: 0 auto;
+    padding: 55px 0 35px 0;
+    text-align: center;
+    color: rgb(239, 239, 232);
+    box-sizing: border-box;
+    position: absolute;
+    top: 10%;
+}
+
+.TituloCreditos {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.LinhaCreditos {
+    width: 70px;
+    height: 3px;
+    background-color: rgb(228, 4, 26);
+    margin: 14px auto 30px auto;
+}
+
+.TextoCreditos {
+    max-width: 850px;
+    margin: 0 auto 18px auto;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(239, 239, 232, 0.82);
+}
+
+.TextoCreditos strong {
+    color: rgb(239, 239, 232);
+    font-weight: bold;
+}
+
+.RodapeCreditos {
+    margin: 35px 0 0 0;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: rgba(239, 239, 232, 0.5);
 }
