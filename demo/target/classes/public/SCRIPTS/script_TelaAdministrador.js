@@ -589,7 +589,8 @@ async function SalvarCarroAdministrador(event, id = null) {
                 method: Editando ? "PUT" : "POST",
                 credentials: "same-origin",
                 headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
+                    "Content-Type":
+                        "application/x-www-form-urlencoded"
                 },
                 body: dados
             }
@@ -601,7 +602,19 @@ async function SalvarCarroAdministrador(event, id = null) {
         }
 
         if (!resposta.ok) {
-            throw new Error(await resposta.text());
+
+            const erroServidor =
+                await resposta.text();
+
+            console.error(
+                "ERRO RETORNADO PELO SERVIDOR:",
+                erroServidor
+            );
+
+            throw new Error(
+                erroServidor ||
+                "Erro ao cadastrar carro"
+            );
         }
 
         alert(
@@ -614,12 +627,16 @@ async function SalvarCarroAdministrador(event, id = null) {
 
     } catch (erro) {
 
-        console.error(erro);
+        console.error(
+            "ERRO AO SALVAR CARRO:",
+            erro
+        );
 
-        alert("Não foi possível salvar o carro.");
+        alert(
+            "Não foi possível salvar o carro."
+        );
     }
 }
-
 
 // EDITAR CARRO
 function EditarCarroAdministrador(id) {

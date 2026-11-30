@@ -1,8 +1,3 @@
--- =========================================================
--- SPARTACUS - BANCO DE DADOS
--- SCRIPT CORRIGIDO
--- =========================================================
-
 CREATE DATABASE IF NOT EXISTS BancoBD;
 USE BancoBD;
 
@@ -242,21 +237,21 @@ CREATE TABLE Reembolso (
 -- =========================================================
 
 CREATE TABLE Registro_Gerenciamento_Carro (
+    id_registro_pk INT NOT NULL AUTO_INCREMENT,
     administrador_id_administrador_pk INT NOT NULL,
     carro_id_carro_pk INT NOT NULL,
     descricao_gerenciamento_carro VARCHAR(150) NOT NULL,
     data_gerenciamento_carro DATE NOT NULL,
+    hora_gerenciamento_carro TIME NULL,
 
-    PRIMARY KEY (
-        administrador_id_administrador_pk,
-        carro_id_carro_pk
+    PRIMARY KEY (id_registro_pk),
+
+    INDEX idx_registro_administrador (
+        administrador_id_administrador_pk
     ),
 
     FOREIGN KEY (administrador_id_administrador_pk)
-        REFERENCES administrador(id_administrador_pk),
-
-    FOREIGN KEY (carro_id_carro_pk)
-        REFERENCES carro(id_carro_pk)
+        REFERENCES administrador(id_administrador_pk)
 );
 
 -- =========================================================
@@ -264,21 +259,21 @@ CREATE TABLE Registro_Gerenciamento_Carro (
 -- =========================================================
 
 CREATE TABLE Registro_Gerenciamento_Carro_Disponivel (
+    id_registro_pk INT NOT NULL AUTO_INCREMENT,
     administrador_id_administrador_pk INT NOT NULL,
     Carro_Disponivel_id_CarroDisponivel_pk INT NOT NULL,
     descricao_gerenciamento_carro VARCHAR(150) NOT NULL,
     data_gerenciamento_carro DATE NOT NULL,
+    hora_gerenciamento_carro TIME NULL,
 
-    PRIMARY KEY (
-        administrador_id_administrador_pk,
-        Carro_Disponivel_id_CarroDisponivel_pk
+    PRIMARY KEY (id_registro_pk),
+
+    INDEX idx_registro_administrador (
+        administrador_id_administrador_pk
     ),
 
     FOREIGN KEY (administrador_id_administrador_pk)
-        REFERENCES administrador(id_administrador_pk),
-
-    FOREIGN KEY (Carro_Disponivel_id_CarroDisponivel_pk)
-        REFERENCES Carro_Disponivel(id_carro_pk)
+        REFERENCES administrador(id_administrador_pk)
 );
 
 -- =========================================================
@@ -286,21 +281,21 @@ CREATE TABLE Registro_Gerenciamento_Carro_Disponivel (
 -- =========================================================
 
 CREATE TABLE Registro_Gerenciamento_Desconto (
+    id_registro_pk INT NOT NULL AUTO_INCREMENT,
     administrador_id_administrador_pk INT NOT NULL,
     desconto_id_desconto_pk INT NOT NULL,
     descricao_gerenciamento_carro VARCHAR(150) NOT NULL,
     data_gerenciamento_carro DATE NOT NULL,
+    hora_gerenciamento_carro TIME NULL,
 
-    PRIMARY KEY (
-        administrador_id_administrador_pk,
-        desconto_id_desconto_pk
+    PRIMARY KEY (id_registro_pk),
+
+    INDEX idx_registro_administrador (
+        administrador_id_administrador_pk
     ),
 
     FOREIGN KEY (administrador_id_administrador_pk)
-        REFERENCES administrador(id_administrador_pk),
-
-    FOREIGN KEY (desconto_id_desconto_pk)
-        REFERENCES desconto(id_desconto_pk)
+        REFERENCES administrador(id_administrador_pk)
 );
 
 -- =========================================================
@@ -587,9 +582,6 @@ INSERT INTO cliente (
 ) VALUES
 ('Miguel Lino Souza Forte', 'senha',
  'miguellinosouzaforte2010@gmail.com', '12345678909'),
-
-('pospwsowqiwdi', 'vaitomarnozoio',
- 'wsjwqsjiwqsjio@gmail.com', '66666666666'),
 
 ('João da Silva', 'teste',
  'joao.teste@spartacus.com', '12332112321');

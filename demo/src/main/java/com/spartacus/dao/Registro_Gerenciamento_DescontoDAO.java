@@ -1,3 +1,4 @@
+
 package com.spartacus.dao;
 
 import com.spartacus.db.ConexãoBD;
@@ -10,17 +11,19 @@ import java.sql.SQLException;
 
 public class Registro_Gerenciamento_DescontoDAO {
 
+    // CADASTRAR REGISTRO
+
     public static void cadastrar(
         Registro_Gerenciamento_Desconto registro
     ) throws SQLException {
 
         String sql = """
             INSERT INTO Registro_Gerenciamento_Desconto (
-                tipoAcao_registro,
-                data_registro,
-                hora_registro,
+                administrador_id_administrador_pk,
                 desconto_id_desconto_pk,
-                administrador_id_administrador_pk
+                descricao_gerenciamento_carro,
+                data_gerenciamento_carro,
+                hora_gerenciamento_carro
             )
             VALUES (?, ?, ?, ?, ?)
             """;
@@ -30,34 +33,40 @@ public class Registro_Gerenciamento_DescontoDAO {
             PreparedStatement comando = conexao.prepareStatement(sql)
         ) {
 
-            comando.setString(
+            comando.setInt(
                 1,
-                registro.getTipoAcao_registro()
-            );
-
-            comando.setDate(
-                2,
-                java.sql.Date.valueOf(registro.getData_registro())
-            );
-
-            comando.setTime(
-                3,
-                java.sql.Time.valueOf(registro.getHora_registro())
+                registro.getAdministrador_id_administrador_pk()
             );
 
             comando.setInt(
-                4,
+                2,
                 registro.getDesconto_id_desconto_pk()
             );
 
-            comando.setInt(
+            comando.setString(
+                3,
+                registro.getDescricao_gerenciamento_carro()
+            );
+
+            comando.setDate(
+                4,
+                java.sql.Date.valueOf(
+                    registro.getData_gerenciamento_carro()
+                )
+            );
+
+            comando.setTime(
                 5,
-                registro.getAdministrador_id_administrador_pk()
+                java.sql.Time.valueOf(
+                    registro.getHora_gerenciamento_carro()
+                )
             );
 
             comando.executeUpdate();
         }
     }
+
+    // CONSULTAR REGISTRO POR ID
 
     public static Object ConsultarRegistroPorID(
         int idRegistro,
@@ -85,23 +94,29 @@ public class Registro_Gerenciamento_DescontoDAO {
                         case "id_registro_pk":
                             return resultado.getInt("id_registro_pk");
 
-                        case "tipoAcao_registro":
-                            return resultado.getString("tipoAcao_registro");
-
-                        case "data_registro":
-                            return resultado.getDate("data_registro");
-
-                        case "hora_registro":
-                            return resultado.getTime("hora_registro");
+                        case "administrador_id_administrador_pk":
+                            return resultado.getInt(
+                                "administrador_id_administrador_pk"
+                            );
 
                         case "desconto_id_desconto_pk":
                             return resultado.getInt(
                                 "desconto_id_desconto_pk"
                             );
 
-                        case "administrador_id_administrador_pk":
-                            return resultado.getInt(
-                                "administrador_id_administrador_pk"
+                        case "descricao_gerenciamento_carro":
+                            return resultado.getString(
+                                "descricao_gerenciamento_carro"
+                            );
+
+                        case "data_gerenciamento_carro":
+                            return resultado.getDate(
+                                "data_gerenciamento_carro"
+                            );
+
+                        case "hora_gerenciamento_carro":
+                            return resultado.getTime(
+                                "hora_gerenciamento_carro"
                             );
 
                         default:

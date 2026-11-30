@@ -16,11 +16,11 @@ public class Registro_Gerenciamento_Carro_DisponivelDAO {
 
         String sql = """
             INSERT INTO Registro_Gerenciamento_Carro_Disponivel (
-                tipoAcao_registro,
-                data_registro,
-                hora_registro,
-                carroDisponivel_id_carro_pk,
-                administrador_id_administrador_pk
+                administrador_id_administrador_pk,
+                Carro_Disponivel_id_CarroDisponivel_pk,
+                descricao_gerenciamento_carro,
+                data_gerenciamento_carro,
+                hora_gerenciamento_carro
             )
             VALUES (?, ?, ?, ?, ?)
             """;
@@ -30,29 +30,33 @@ public class Registro_Gerenciamento_Carro_DisponivelDAO {
             PreparedStatement comando = conexao.prepareStatement(sql)
         ) {
 
-            comando.setString(
+            comando.setInt(
                 1,
-                registro.getTipoAcao_registro()
-            );
-
-            comando.setDate(
-                2,
-                java.sql.Date.valueOf(registro.getData_registro())
-            );
-
-            comando.setTime(
-                3,
-                java.sql.Time.valueOf(registro.getHora_registro())
+                registro.getAdministrador_id_administrador_pk()
             );
 
             comando.setInt(
-                4,
+                2,
                 registro.getCarroDisponivel_id_carro_pk()
             );
 
-            comando.setInt(
+            comando.setString(
+                3,
+                registro.getDescricao_gerenciamento_carro()
+            );
+
+            comando.setDate(
+                4,
+                java.sql.Date.valueOf(
+                    registro.getData_gerenciamento_carro()
+                )
+            );
+
+            comando.setTime(
                 5,
-                registro.getAdministrador_id_administrador_pk()
+                java.sql.Time.valueOf(
+                    registro.getHora_gerenciamento_carro()
+                )
             );
 
             comando.executeUpdate();
@@ -85,23 +89,29 @@ public class Registro_Gerenciamento_Carro_DisponivelDAO {
                         case "id_registro_pk":
                             return resultado.getInt("id_registro_pk");
 
-                        case "tipoAcao_registro":
-                            return resultado.getString("tipoAcao_registro");
-
-                        case "data_registro":
-                            return resultado.getDate("data_registro");
-
-                        case "hora_registro":
-                            return resultado.getTime("hora_registro");
-
-                        case "carroDisponivel_id_carro_pk":
-                            return resultado.getInt(
-                                "carroDisponivel_id_carro_pk"
-                            );
-
                         case "administrador_id_administrador_pk":
                             return resultado.getInt(
                                 "administrador_id_administrador_pk"
+                            );
+
+                        case "Carro_Disponivel_id_CarroDisponivel_pk":
+                            return resultado.getInt(
+                                "Carro_Disponivel_id_CarroDisponivel_pk"
+                            );
+
+                        case "descricao_gerenciamento_carro":
+                            return resultado.getString(
+                                "descricao_gerenciamento_carro"
+                            );
+
+                        case "data_gerenciamento_carro":
+                            return resultado.getDate(
+                                "data_gerenciamento_carro"
+                            );
+
+                        case "hora_gerenciamento_carro":
+                            return resultado.getTime(
+                                "hora_gerenciamento_carro"
                             );
 
                         default:

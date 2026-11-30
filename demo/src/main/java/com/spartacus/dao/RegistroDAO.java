@@ -25,9 +25,9 @@ public class RegistroDAO {
             SELECT
                 r.id_registro_pk AS id,
                 'Carro' AS categoria,
-                r.tipoAcao_registro AS descricao,
-                r.data_registro AS data,
-                r.hora_registro AS hora,
+                r.descricao_gerenciamento_carro AS descricao,
+                r.data_gerenciamento_carro AS data,
+                r.hora_gerenciamento_carro AS hora,
                 a.nome_administrador AS administrador
             FROM Registro_Gerenciamento_Carro r
             INNER JOIN administrador a
@@ -39,9 +39,9 @@ public class RegistroDAO {
             SELECT
                 r.id_registro_pk AS id,
                 'Carro disponível' AS categoria,
-                r.tipoAcao_registro AS descricao,
-                r.data_registro AS data,
-                r.hora_registro AS hora,
+                r.descricao_gerenciamento_carro AS descricao,
+                r.data_gerenciamento_carro AS data,
+                r.hora_gerenciamento_carro AS hora,
                 a.nome_administrador AS administrador
             FROM Registro_Gerenciamento_Carro_Disponivel r
             INNER JOIN administrador a
@@ -51,11 +51,11 @@ public class RegistroDAO {
             UNION ALL
 
             SELECT
-                r.id_registro_pk AS id,
-                'Desconto' AS categoria,
-                r.tipoAcao_registro AS descricao,
-                r.data_registro AS data,
-                r.hora_registro AS hora,
+    r.id_registro_pk AS id,
+    'Desconto' AS categoria,
+    r.descricao_gerenciamento_carro AS descricao,
+    r.data_gerenciamento_carro AS data,
+    r.hora_gerenciamento_carro AS hora,
                 a.nome_administrador AS administrador
             FROM Registro_Gerenciamento_Desconto r
             INNER JOIN administrador a
@@ -79,7 +79,16 @@ public class RegistroDAO {
                 Registro.put("categoria", resultado.getString("categoria"));
                 Registro.put("descricao", resultado.getString("descricao"));
                 Registro.put("data", resultado.getDate("data").toString());
-                Registro.put("hora", resultado.getTime("hora").toString());
+
+                if (resultado.getTime("hora") != null) {
+                    Registro.put(
+                        "hora",
+                        resultado.getTime("hora").toString()
+                    );
+                } else {
+                    Registro.put("hora", "");
+                }
+
                 Registro.put(
                     "administrador",
                     resultado.getString("administrador")

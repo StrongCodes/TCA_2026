@@ -230,11 +230,11 @@ public class CarroDisponivelRotas {
         Registro_Gerenciamento_Carro_Disponivel registro =
             new Registro_Gerenciamento_Carro_Disponivel(
                 0,
+                idAdministrador,
+                idCarro,
                 descricao,
                 LocalDate.now(fuso),
-                LocalTime.now(fuso),
-                idCarro,
-                idAdministrador
+                LocalTime.now(fuso)
             );
 
         Registro_Gerenciamento_Carro_DisponivelDAO.cadastrar(registro);

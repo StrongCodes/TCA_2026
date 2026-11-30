@@ -260,6 +260,7 @@ public class DescontoRotas {
     }
 
 
+    
     // REGISTRAR AÇÃO NO HISTÓRICO
     private static void RegistrarHistorico(
         String descricao,
@@ -270,24 +271,21 @@ public class DescontoRotas {
         int idAdministrador =
             ctx.sessionAttribute("id_administrador");
 
-        LocalDate dataAtual =
-            LocalDate.now(ZoneId.of("America/Sao_Paulo"));
-
-        LocalTime horaAtual =
-            LocalTime.now(ZoneId.of("America/Sao_Paulo"));
+        ZoneId fuso = ZoneId.of("America/Sao_Paulo");
 
         Registro_Gerenciamento_Desconto registro =
             new Registro_Gerenciamento_Desconto(
                 0,
-                descricao,
-                dataAtual,
-                horaAtual,
+                idAdministrador,
                 idDesconto,
-                idAdministrador
+                descricao,
+                LocalDate.now(fuso),
+                LocalTime.now(fuso)
             );
 
         Registro_Gerenciamento_DescontoDAO.cadastrar(registro);
     }
+
 
 
     // VERIFICAR SESSÃO DO ADMINISTRADOR

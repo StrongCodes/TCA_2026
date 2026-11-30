@@ -269,33 +269,33 @@ public class AdministradorRotas {
     }
 
 
-    // REGISTRAR HISTÓRICO DO CARRO
+    
+private static void RegistrarHistorico(
+    String descricao,
+    int idCarro,
+    Context ctx
+) throws Exception {
 
-    private static void RegistrarHistorico(
-        String descricao,
-        int idCarro,
-        Context ctx
-    ) throws Exception {
+    var sessao = ctx.req().getSession(false);
 
-        var sessao = ctx.req().getSession(false);
+    int idAdministrador =
+        (Integer) sessao.getAttribute("id_administrador");
 
-        int idAdministrador =
-            (Integer) sessao.getAttribute("id_administrador");
+    ZoneId fuso = ZoneId.of("America/Sao_Paulo");
 
-        ZoneId fuso = ZoneId.of("America/Sao_Paulo");
+    Registro_Gerenciamento_Carro registro =
+        new Registro_Gerenciamento_Carro(
+            0,
+            idAdministrador,
+            idCarro,
+            descricao,
+            LocalDate.now(fuso),
+            LocalTime.now(fuso)
+        );
 
-        Registro_Gerenciamento_Carro registro =
-            new Registro_Gerenciamento_Carro(
-                0,
-                descricao,
-                LocalDate.now(fuso),
-                LocalTime.now(fuso),
-                idCarro,
-                idAdministrador
-            );
+    Registro_Gerenciamento_CarroDAO.cadastrar(registro);
+}
 
-        Registro_Gerenciamento_CarroDAO.cadastrar(registro);
-    }
 
 
     // VERIFICAR SE O ADMINISTRADOR ESTÁ LOGADO

@@ -6,26 +6,28 @@ import java.time.LocalTime;
 public class Registro_Gerenciamento_Carro {
 
     private int id_registro_pk;
-    private String tipoAcao_registro;
-    private LocalDate data_registro;
-    private LocalTime hora_registro;
-    private int carro_id_carro_pk;
     private int administrador_id_administrador_pk;
+    private int carro_id_carro_pk;
+    private String descricao_gerenciamento_carro;
+    private LocalDate data_gerenciamento_carro;
+    private LocalTime hora_gerenciamento_carro;
 
     public Registro_Gerenciamento_Carro(
         int id_registro_pk,
-        String tipoAcao_registro,
-        LocalDate data_registro,
-        LocalTime hora_registro,
+        int administrador_id_administrador_pk,
         int carro_id_carro_pk,
-        int administrador_id_administrador_pk
+        String descricao_gerenciamento_carro,
+        LocalDate data_gerenciamento_carro,
+        LocalTime hora_gerenciamento_carro
     ) {
         this.id_registro_pk = id_registro_pk;
-        this.tipoAcao_registro = tipoAcao_registro;
-        this.data_registro = data_registro;
-        this.hora_registro = hora_registro;
+        this.administrador_id_administrador_pk =
+            administrador_id_administrador_pk;
         this.carro_id_carro_pk = carro_id_carro_pk;
-        this.administrador_id_administrador_pk = administrador_id_administrador_pk;
+        this.descricao_gerenciamento_carro =
+            descricao_gerenciamento_carro;
+        this.data_gerenciamento_carro = data_gerenciamento_carro;
+        this.hora_gerenciamento_carro = hora_gerenciamento_carro;
     }
 
     public int getId_registro_pk() {
@@ -36,28 +38,15 @@ public class Registro_Gerenciamento_Carro {
         this.id_registro_pk = id_registro_pk;
     }
 
-    public String getTipoAcao_registro() {
-        return tipoAcao_registro;
+    public int getAdministrador_id_administrador_pk() {
+        return administrador_id_administrador_pk;
     }
 
-    public void setTipoAcao_registro(String tipoAcao_registro) {
-        this.tipoAcao_registro = tipoAcao_registro;
-    }
-
-    public LocalDate getData_registro() {
-        return data_registro;
-    }
-
-    public void setData_registro(LocalDate data_registro) {
-        this.data_registro = data_registro;
-    }
-
-    public LocalTime getHora_registro() {
-        return hora_registro;
-    }
-
-    public void setHora_registro(LocalTime hora_registro) {
-        this.hora_registro = hora_registro;
+    public void setAdministrador_id_administrador_pk(
+        int administrador_id_administrador_pk
+    ) {
+        this.administrador_id_administrador_pk =
+            administrador_id_administrador_pk;
     }
 
     public int getCarro_id_carro_pk() {
@@ -68,11 +57,34 @@ public class Registro_Gerenciamento_Carro {
         this.carro_id_carro_pk = carro_id_carro_pk;
     }
 
-    public int getAdministrador_id_administrador_pk() {
-        return administrador_id_administrador_pk;
+    public String getDescricao_gerenciamento_carro() {
+        return descricao_gerenciamento_carro;
     }
 
-    public void setAdministrador_id_administrador_pk(int administrador_id_administrador_pk) {
-        this.administrador_id_administrador_pk = administrador_id_administrador_pk;
+    public void setDescricao_gerenciamento_carro(
+        String descricao_gerenciamento_carro
+    ) {
+        this.descricao_gerenciamento_carro =
+            descricao_gerenciamento_carro;
+    }
+
+    public LocalDate getData_gerenciamento_carro() {
+        return data_gerenciamento_carro;
+    }
+
+    public void setData_gerenciamento_carro(
+        LocalDate data_gerenciamento_carro
+    ) {
+        this.data_gerenciamento_carro = data_gerenciamento_carro;
+    }
+
+    public LocalTime getHora_gerenciamento_carro() {
+        return hora_gerenciamento_carro;
+    }
+
+    public void setHora_gerenciamento_carro(
+        LocalTime hora_gerenciamento_carro
+    ) {
+        this.hora_gerenciamento_carro = hora_gerenciamento_carro;
     }
 }
