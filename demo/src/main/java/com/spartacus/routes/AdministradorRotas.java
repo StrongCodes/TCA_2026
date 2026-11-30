@@ -9,11 +9,11 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.Map;
 
-import com.spartacus.dao.administradorDAO;
-import com.spartacus.dao.carroDAO;
+import com.spartacus.dao.AdministradorDAO;
+import com.spartacus.dao.CarroDAO;
 import com.spartacus.dao.Registro_Gerenciamento_CarroDAO;
 
-import com.spartacus.model.carro;
+import com.spartacus.model.Carro;
 import com.spartacus.model.Registro_Gerenciamento_Carro;
 
 public class AdministradorRotas {
@@ -29,7 +29,7 @@ public class AdministradorRotas {
                 String Email = ctx.formParam("Email");
                 String Senha = ctx.formParam("Senha");
 
-                int Resultado = administradorDAO.LoginAdministrador(
+                int Resultado = AdministradorDAO.LoginAdministrador(
                     Email,
                     Senha
                 );
@@ -76,7 +76,7 @@ public class AdministradorRotas {
             if (idAdministrador != null) {
 
                 Object nomeAdministrador =
-                    administradorDAO.ConsultarAdministradorPorID(
+                    AdministradorDAO.ConsultarAdministradorPorID(
                         idAdministrador,
                         "nome_administrador"
                     );
@@ -109,7 +109,7 @@ public class AdministradorRotas {
 
             try {
 
-                ctx.json(carroDAO.ListarCarros());
+                ctx.json(CarroDAO.ListarCarros());
 
             } catch (Exception e) {
 
@@ -132,7 +132,7 @@ public class AdministradorRotas {
 
             try {
 
-                carro Carro = new carro(
+                Carro Carro = new Carro(
                     0,
                     ctx.formParam("modelo"),
                     Double.parseDouble(ctx.formParam("potencia")),
@@ -140,7 +140,7 @@ public class AdministradorRotas {
                     Integer.parseInt(ctx.formParam("cilindros"))
                 );
 
-                int idCarro = carroDAO.cadastrar(Carro);
+                int idCarro = CarroDAO.cadastrar(Carro);
 
                 RegistrarHistorico(
                     "Carro com ID " + idCarro + " foi cadastrado.",
@@ -173,7 +173,7 @@ public class AdministradorRotas {
 
                 int ID = Integer.parseInt(ctx.pathParam("ID"));
 
-                carro Carro = new carro(
+                Carro Carro = new Carro(
                     ID,
                     ctx.formParam("modelo"),
                     Double.parseDouble(ctx.formParam("potencia")),
@@ -181,7 +181,7 @@ public class AdministradorRotas {
                     Integer.parseInt(ctx.formParam("cilindros"))
                 );
 
-                int linhasAlteradas = carroDAO.EditarCarro(Carro);
+                int linhasAlteradas = CarroDAO.EditarCarro(Carro);
 
                 if (linhasAlteradas > 0) {
 
@@ -222,7 +222,7 @@ public class AdministradorRotas {
 
                 int ID = Integer.parseInt(ctx.pathParam("ID"));
 
-                int linhasExcluidas = carroDAO.ExcluirCarro(ID);
+                int linhasExcluidas = CarroDAO.ExcluirCarro(ID);
 
                 if (linhasExcluidas > 0) {
 

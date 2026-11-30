@@ -4,7 +4,7 @@ import io.javalin.config.JavalinConfig;
 import java.util.Map;
 
 import com.spartacus.services.services_Cliente;
-import com.spartacus.dao.clienteDAO;
+import com.spartacus.dao.ClienteDAO;
 
 public class ClienteRotas {
 
@@ -96,7 +96,7 @@ public class ClienteRotas {
             if (idCliente != null) {
 
                 Object nomeCliente =
-                    clienteDAO.ConsultarClientePorID(
+                    ClienteDAO.ConsultarClientePorID(
                         idCliente,
                         "nome_cliente"
                     );

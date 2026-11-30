@@ -2,10 +2,10 @@ package com.spartacus.routes;
 
 import io.javalin.config.JavalinConfig;
 
-import com.spartacus.dao.compraDAO;
-import com.spartacus.dao.parcelaDAO;
-import com.spartacus.model.compra;
-import com.spartacus.model.parcela;
+import com.spartacus.dao.CompraDAO;
+import com.spartacus.dao.ParcelaDAO;
+import com.spartacus.model.Compra;
+import com.spartacus.model.Parcela;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -84,7 +84,7 @@ public class CompraRotas {
                         LocalTime.now();
 
                     // CRIA A COMPRA
-                    compra novaCompra = new compra(
+                    Compra novaCompra = new Compra(
                         0,
                         dataAgendada,
                         null,
@@ -97,7 +97,7 @@ public class CompraRotas {
 
                     // CADASTRA A COMPRA
                     int idCompra =
-                        compraDAO.cadastrar(novaCompra);
+                        CompraDAO.cadastrar(novaCompra);
 
                     // CALCULA O VALOR DAS PARCELAS
                     double valorParcela =
@@ -109,7 +109,7 @@ public class CompraRotas {
                         LocalDate dataVencimento =
                             dataAgendada.plusMonths(i);
 
-                        parcela novaParcela = new parcela(
+                        Parcela novaParcela = new Parcela(
                             0,
                             dataVencimento,
                             "Pendente",
@@ -121,7 +121,7 @@ public class CompraRotas {
                             null,
                             null
                         );
-                        parcelaDAO.cadastrar(novaParcela);
+                        ParcelaDAO.cadastrar(novaParcela);
                     }
 
 
@@ -161,7 +161,7 @@ public class CompraRotas {
                     }
                 
                     ctx.json(
-                        compraDAO.ConsultarComprasPorCliente(idCliente)
+                        CompraDAO.ConsultarComprasPorCliente(idCliente)
                     );
                 
                 } catch (Exception e) {

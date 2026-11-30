@@ -3,12 +3,12 @@ package com.spartacus.routes;
 
 import io.javalin.config.JavalinConfig;
 
-import com.spartacus.dao.locacaoDAO;
-import com.spartacus.dao.parcelaDAO;
-import com.spartacus.dao.carroDisponivelDAO;
+import com.spartacus.dao.LocacaoDAO;
+import com.spartacus.dao.ParcelaDAO;
+import com.spartacus.dao.CarroDisponivelDAO;
 
-import com.spartacus.model.locacao;
-import com.spartacus.model.parcela;
+import com.spartacus.model.Locacao;
+import com.spartacus.model.Parcela;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -92,7 +92,7 @@ public class LocacaoRotas {
 
                     // CONSULTA O PREÇO REAL DO VEÍCULO NO BANCO
                     Object resultadoPreco =
-                        carroDisponivelDAO.ConsultarCarroDisponivelPorID(
+                        CarroDisponivelDAO.ConsultarCarroDisponivelPorID(
                             idCarro,
                             "preco_carroDisponivel"
                         );
@@ -152,7 +152,7 @@ public class LocacaoRotas {
                         LocalTime.now();
 
                     // CRIA A LOCAÇÃO
-                    locacao novaLocacao = new locacao(
+                    Locacao novaLocacao = new Locacao(
                         0,
                         dataAgendada,
                         horarioAgendado,
@@ -166,7 +166,7 @@ public class LocacaoRotas {
 
                     // CADASTRA A LOCAÇÃO
                     int idLocacao =
-                        locacaoDAO.cadastrar(novaLocacao);
+                        LocacaoDAO.cadastrar(novaLocacao);
 
                     // CADASTRA AS PARCELAS
                     BigDecimal valorAcumulado =
@@ -195,7 +195,7 @@ public class LocacaoRotas {
                         valorAcumulado =
                             valorAcumulado.add(valorAtual);
 
-                        parcela novaParcela = new parcela(
+                        Parcela novaParcela = new Parcela(
                             0,
                             dataVencimento,
                             "Pendente",
@@ -208,7 +208,7 @@ public class LocacaoRotas {
                             null
                         );
 
-                        parcelaDAO.cadastrar(novaParcela);
+                        ParcelaDAO.cadastrar(novaParcela);
                     }
 
                     ctx.status(201)
@@ -247,7 +247,7 @@ public class LocacaoRotas {
                     }
                 
                     ctx.json(
-                        locacaoDAO.ConsultarLocacoesPorCliente(idCliente)
+                        LocacaoDAO.ConsultarLocacoesPorCliente(idCliente)
                     );
                 
                 } catch (Exception e) {

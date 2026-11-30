@@ -1,7 +1,7 @@
 package com.spartacus.services;
 
-import com.spartacus.model.cliente;
-import com.spartacus.dao.clienteDAO;
+import com.spartacus.model.Cliente;
+import com.spartacus.dao.ClienteDAO;
 import com.spartacus.validators.verificacoes_Cadastro;
 import com.spartacus.validators.verificacoes_Login;
 
@@ -21,11 +21,11 @@ public class services_Cliente {
             return erro;
         }
 
-        cliente novoCliente = new cliente(
+        Cliente novoCliente = new Cliente(
             0, nome, senha, email, cpf
         );
 
-        int existente = clienteDAO.VerificaClienteExistente(novoCliente);
+        int existente = ClienteDAO.VerificaClienteExistente(novoCliente);
 
         if (existente == 1) {
             return "CLIENTE_EXISTENTE";
@@ -35,7 +35,7 @@ public class services_Cliente {
             return "ERRO_BANCO";
         }
 
-        clienteDAO.cadastrar(novoCliente);
+        ClienteDAO.cadastrar(novoCliente);
 
         return "CADASTRO_REALIZADO";
     }
@@ -54,10 +54,10 @@ public class services_Cliente {
             return -2;
         }
 
-        cliente clienteLogin = new cliente(
+        Cliente clienteLogin = new Cliente(
             0, "", senha, email, cpf
         );
 
-        return clienteDAO.AutenticarCliente(clienteLogin);
+        return ClienteDAO.AutenticarCliente(clienteLogin);
     }
 }

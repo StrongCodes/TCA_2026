@@ -1,0 +1,158 @@
+package com.spartacus.model;
+
+import com.spartacus.interfaces.INTERFACE_Parcela;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+public class Parcela implements INTERFACE_Parcela {
+
+    private int id_parcela_pk;
+    private LocalDate DataVencimento_parcela;
+    private String Status_parcela;
+    private Integer locacao_id_locacao_pk;
+    private Integer compra_id_compra_pk;
+
+    private double ValorTotal_parcela;
+    private double ValorEntrada_parcela;
+    private String MetodoDePagamento_parcela;
+    private LocalDate DataDePagamento_parcela;
+    private LocalTime HorarioDePagamento_parcela;
+
+    public Parcela(
+        int id_parcela_pk,
+        LocalDate DataVencimento_parcela,
+        String Status_parcela,
+        Integer locacao_id_locacao_pk,
+        Integer compra_id_compra_pk,
+        double ValorTotal_parcela,
+        double ValorEntrada_parcela,
+        String MetodoDePagamento_parcela,
+        LocalDate DataDePagamento_parcela,
+        LocalTime HorarioDePagamento_parcela
+    ) {
+        this.id_parcela_pk = id_parcela_pk;
+        this.DataVencimento_parcela =
+            DataVencimento_parcela;
+        this.Status_parcela =
+            Status_parcela;
+        this.locacao_id_locacao_pk =
+            locacao_id_locacao_pk;
+        this.compra_id_compra_pk =
+            compra_id_compra_pk;
+        this.ValorTotal_parcela =
+            ValorTotal_parcela;
+        this.ValorEntrada_parcela =
+            ValorEntrada_parcela;
+        this.MetodoDePagamento_parcela =
+            MetodoDePagamento_parcela;
+        this.DataDePagamento_parcela =
+            DataDePagamento_parcela;
+        this.HorarioDePagamento_parcela =
+            HorarioDePagamento_parcela;
+    }
+
+    // GETTERS
+
+    public int getId_parcela_pk() {
+        return id_parcela_pk;
+    }
+
+    public LocalDate getDataVencimento_parcela() {
+        return DataVencimento_parcela;
+    }
+
+    public String getStatus_parcela() {
+        return Status_parcela;
+    }
+
+    public Integer getLocacao_id_locacao_pk() {
+        return locacao_id_locacao_pk;
+    }
+
+    public Integer getCompra_id_compra_pk() {
+        return compra_id_compra_pk;
+    }
+
+    public double getValorTotal_parcela() {
+        return ValorTotal_parcela;
+    }
+
+    public double getValorEntrada_parcela() {
+        return ValorEntrada_parcela;
+    }
+
+    public String getMetodoDePagamento_parcela() {
+        return MetodoDePagamento_parcela;
+    }
+
+    public LocalDate getDataDePagamento_parcela() {
+        return DataDePagamento_parcela;
+    }
+
+    public LocalTime getHorarioDePagamento_parcela() {
+        return HorarioDePagamento_parcela;
+    }
+
+    // SETTERS
+
+    public void setId_parcela_pk(int id_parcela_pk) {
+        this.id_parcela_pk = id_parcela_pk;
+    }
+
+    public void setDataVencimento_parcela(
+        LocalDate DataVencimento_parcela
+    ) {
+        this.DataVencimento_parcela =
+            DataVencimento_parcela;
+    }
+
+    public void setStatus_parcela(String Status_parcela) {
+        this.Status_parcela = Status_parcela;
+    }
+
+    public void setLocacao_id_locacao_pk(
+        Integer locacao_id_locacao_pk
+    ) {
+        this.locacao_id_locacao_pk =
+            locacao_id_locacao_pk;
+    }
+
+    public void setCompra_id_compra_pk(
+        Integer compra_id_compra_pk
+    ) {
+        this.compra_id_compra_pk =
+            compra_id_compra_pk;
+    }
+
+    public void setValorTotal_parcela(
+        double ValorTotal_parcela
+    ) {
+        this.ValorTotal_parcela =
+            ValorTotal_parcela;
+    }
+
+    public void setValorDeEntrada_parcela(double ValorEntrada_parcela) {
+    this.ValorEntrada_parcela = ValorEntrada_parcela;
+}
+
+    public void setMetodoDePagamento_parcela(
+        String MetodoDePagamento_parcela
+    ) {
+        this.MetodoDePagamento_parcela =
+            MetodoDePagamento_parcela;
+    }
+
+    public void setDataDePagamento_parcela(
+        LocalDate DataDePagamento_parcela
+    ) {
+        this.DataDePagamento_parcela =
+            DataDePagamento_parcela;
+    }
+
+    public void setHorarioDePagamento_parcela(
+        LocalTime HorarioDePagamento_parcela
+    ) {
+        this.HorarioDePagamento_parcela =
+            HorarioDePagamento_parcela;
+    }
+}

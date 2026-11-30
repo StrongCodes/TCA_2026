@@ -4,9 +4,9 @@ package com.spartacus.routes;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 
-import com.spartacus.dao.descontoDAO;
+import com.spartacus.dao.DescontoDAO;
 import com.spartacus.dao.Registro_Gerenciamento_DescontoDAO;
-import com.spartacus.model.desconto;
+import com.spartacus.model.Desconto;
 import com.spartacus.model.Registro_Gerenciamento_Desconto;
 
 import java.time.LocalDate;
@@ -29,7 +29,7 @@ public class DescontoRotas {
                     ctx.pathParam("AtributoDesejado");
 
                 Object Resultado =
-                    descontoDAO.ConsultarDescontoPorID(
+                    DescontoDAO.ConsultarDescontoPorID(
                         ID,
                         AtributoDesejado
                     );
@@ -57,7 +57,7 @@ public class DescontoRotas {
                 try {
 
                     ctx.json(
-                        descontoDAO.ListarDescontos()
+                        DescontoDAO.ListarDescontos()
                     );
 
                 } catch (SQLException e) {
@@ -98,7 +98,7 @@ public class DescontoRotas {
                         dataFinal
                     );
 
-                    desconto novoDesconto = new desconto(
+                    Desconto novoDesconto = new Desconto(
                         0,
                         porcentagem,
                         dataInicio,
@@ -106,7 +106,7 @@ public class DescontoRotas {
                     );
 
                     int idDesconto =
-                        descontoDAO.cadastrar(novoDesconto);
+                        DescontoDAO.cadastrar(novoDesconto);
 
                     RegistrarHistorico(
                         "Desconto com ID " + idDesconto +
@@ -164,7 +164,7 @@ public class DescontoRotas {
                         dataFinal
                     );
 
-                    desconto descontoEditado = new desconto(
+                    Desconto descontoEditado = new Desconto(
                         ID,
                         porcentagem,
                         dataInicio,
@@ -172,7 +172,7 @@ public class DescontoRotas {
                     );
 
                     boolean atualizado =
-                        descontoDAO.EditarDesconto(
+                        DescontoDAO.EditarDesconto(
                             descontoEditado
                         );
 
@@ -224,7 +224,7 @@ public class DescontoRotas {
                     );
 
                     boolean excluido =
-                        descontoDAO.ExcluirDesconto(ID);
+                        DescontoDAO.ExcluirDesconto(ID);
 
                     if (excluido) {
 

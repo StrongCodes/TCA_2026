@@ -4,10 +4,10 @@ package com.spartacus.routes;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 
-import com.spartacus.dao.carroDisponivelDAO;
+import com.spartacus.dao.CarroDisponivelDAO;
 import com.spartacus.dao.Registro_Gerenciamento_Carro_DisponivelDAO;
 
-import com.spartacus.model.carroDisponivel;
+import com.spartacus.model.CarroDisponivel;
 import com.spartacus.model.Registro_Gerenciamento_Carro_Disponivel;
 
 import java.math.BigDecimal;
@@ -29,7 +29,7 @@ public class CarroDisponivelRotas {
                 String AtributoDesejado = ctx.pathParam("AtributoDesejado");
 
                 Object Resultado =
-                    carroDisponivelDAO.ConsultarCarroDisponivelPorID(
+                    CarroDisponivelDAO.ConsultarCarroDisponivelPorID(
                         ID,
                         AtributoDesejado
                     );
@@ -54,7 +54,7 @@ public class CarroDisponivelRotas {
             }
 
             try {
-                ctx.json(carroDisponivelDAO.ListarCarrosDisponiveis());
+                ctx.json(CarroDisponivelDAO.ListarCarrosDisponiveis());
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -84,7 +84,7 @@ public class CarroDisponivelRotas {
 
                 int idCarro = Integer.parseInt(ctx.formParam("idCarro"));
 
-                carroDisponivel Carro = new carroDisponivel(
+                CarroDisponivel Carro = new CarroDisponivel(
                     idCarro,
                     "",
                     0,
@@ -97,7 +97,7 @@ public class CarroDisponivelRotas {
                     new BigDecimal(ctx.formParam("preco"))
                 );
 
-                carroDisponivelDAO.cadastrar(Carro);
+                CarroDisponivelDAO.cadastrar(Carro);
 
                 RegistrarHistorico(
                     "Carro disponível com ID " + idCarro + " foi cadastrado.",
@@ -135,7 +135,7 @@ public class CarroDisponivelRotas {
                     idDesconto = Integer.parseInt(desconto);
                 }
 
-                carroDisponivel Carro = new carroDisponivel(
+                CarroDisponivel Carro = new CarroDisponivel(
                     idCarro,
                     "",
                     0,
@@ -149,7 +149,7 @@ public class CarroDisponivelRotas {
                 );
 
                 int linhasAlteradas =
-                    carroDisponivelDAO.EditarCarroDisponivel(Carro);
+                    CarroDisponivelDAO.EditarCarroDisponivel(Carro);
 
                 if (linhasAlteradas > 0) {
 
@@ -186,7 +186,7 @@ public class CarroDisponivelRotas {
                 int idCarro = Integer.parseInt(ctx.pathParam("ID"));
 
                 int linhasExcluidas =
-                    carroDisponivelDAO.ExcluirCarroDisponivel(idCarro);
+                    CarroDisponivelDAO.ExcluirCarroDisponivel(idCarro);
 
                 if (linhasExcluidas > 0) {
 

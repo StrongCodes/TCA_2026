@@ -2,7 +2,7 @@ package com.spartacus.routes;
 
 import io.javalin.config.JavalinConfig;
 
-import com.spartacus.dao.carroDAO;
+import com.spartacus.dao.CarroDAO;
 
 public class CarroRotas {
 
@@ -18,7 +18,7 @@ public class CarroRotas {
                     ctx.pathParam("AtributoDesejado");
 
                 Object Resultado =
-                    carroDAO.ConsultarCarroPorID(
+                    CarroDAO.ConsultarCarroPorID(
                         ID,
                         AtributoDesejado
                     );

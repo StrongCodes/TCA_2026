@@ -3,7 +3,7 @@ package com.spartacus.services;
 import java.util.List;
 import java.util.Map;
 
-import com.spartacus.dao.carroDAO;
+import com.spartacus.dao.CarroDAO;
 
 public class services_BuscaCarros {
 
@@ -13,6 +13,6 @@ public class services_BuscaCarros {
             return List.of();
         }
 
-        return carroDAO.PesquisarCarros(Pesquisa.trim());
+        return CarroDAO.PesquisarCarros(Pesquisa.trim());
     }
 }
