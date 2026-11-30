@@ -6,16 +6,26 @@ public class App {
 
     public static void main(String[] args) {
 
-        Javalin app = Javalin.create(config -> {
+        try {
 
-            config.staticFiles.add("/public");
+            Javalin app = Javalin.create(config -> {
 
-            Rotas.configurar(config);
+                config.staticFiles.add("/public");
 
-        }).start(8080);
+                Rotas.configurar(config);
 
-        System.out.println(
-            "SPARTACUS iniciado em http://localhost:8080"
-        );
+            }).start(8080);
+
+            System.out.println(
+                "SPARTACUS iniciado em http://localhost:8080"
+            );
+
+        } catch (Exception e) {
+
+            System.out.println(
+                "ERRO ao iniciar o SPARTACUS: " + e.getMessage()
+            );
+
+        }
     }
 }
