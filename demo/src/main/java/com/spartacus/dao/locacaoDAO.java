@@ -1,3 +1,4 @@
+
 package com.spartacus.dao;
 
 import com.spartacus.db.ConexãoBD;
@@ -8,29 +9,34 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
+import java.sql.Statement;
 
 public class locacaoDAO {
 
-    public static void cadastrar(locacao locacao)
+    public static int cadastrar(locacao locacao)
         throws SQLException {
 
         String sql = """
             INSERT INTO locacao (
-                dataAgendadaParaColeta_locacao,
-                horarioAgendadoParaColeta_locacao,
-                horaDeColeta_locacao,
-                dataDeColeta_locacao,
+                DataAgendadaParaColeta_locacao,
+                DataDeColeta_locacao,
+                HorarioAgendadoParaColeta_locacao,
+                HorarioDeColeta_locacao,
+                Numero_parcelas_locacao,
                 Periodo_locacao,
                 cliente_id_cliente_pk,
-                Carro_Disponivel_id_carro_pk
+                Carro_Disponivel_id_CarroDisponivel_pk
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         try (
             Connection conexao = ConexãoBD.conectar();
             PreparedStatement comando =
-                conexao.prepareStatement(sql)
+                conexao.prepareStatement(
+                    sql,
+                    Statement.RETURN_GENERATED_KEYS
+                )
         ) {
 
             if (
@@ -48,13 +54,27 @@ public class locacaoDAO {
             }
 
             if (
+                locacao.getDataDeColeta_locacao()
+                    == null
+            ) {
+                comando.setNull(2, Types.DATE);
+            } else {
+                comando.setDate(
+                    2,
+                    java.sql.Date.valueOf(
+                        locacao.getDataDeColeta_locacao()
+                    )
+                );
+            }
+
+            if (
                 locacao.getHorarioAgendadoParaColeta_locacao()
                     == null
             ) {
-                comando.setNull(2, Types.TIME);
+                comando.setNull(3, Types.TIME);
             } else {
                 comando.setTime(
-                    2,
+                    3,
                     java.sql.Time.valueOf(
                         locacao.getHorarioAgendadoParaColeta_locacao()
                     )
@@ -65,47 +85,52 @@ public class locacaoDAO {
                 locacao.getHorarioDeColeta_locacao()
                     == null
             ) {
-                comando.setNull(3, Types.TIME);
+                comando.setNull(4, Types.TIME);
             } else {
                 comando.setTime(
-                    3,
+                    4,
                     java.sql.Time.valueOf(
                         locacao.getHorarioDeColeta_locacao()
                     )
                 );
             }
 
-            if (
-                locacao.getDataDeColeta_locacao()
-                    == null
-            ) {
-                comando.setNull(4, Types.DATE);
-            } else {
-                comando.setDate(
-                    4,
-                    java.sql.Date.valueOf(
-                        locacao.getDataDeColeta_locacao()
-                    )
-                );
-            }
+            comando.setInt(
+                5,
+                locacao.getNumero_parcelas_locacao()
+            );
 
             comando.setDouble(
-                5,
+                6,
                 locacao.getPeriodo_locacao()
             );
 
             comando.setInt(
-                6,
+                7,
                 locacao.getId_cliente_pk()
             );
 
             comando.setInt(
-                7,
+                8,
                 locacao.getId_carro_pk()
             );
 
             comando.executeUpdate();
+
+            try (
+                ResultSet resultado =
+                    comando.getGeneratedKeys()
+            ) {
+
+                if (resultado.next()) {
+                    return resultado.getInt(1);
+                }
+            }
         }
+
+        throw new SQLException(
+            "Não foi possível recuperar o ID da locação."
+        );
     }
 
     public static Object ConsultarLocacaoPorID(
@@ -138,24 +163,29 @@ public class locacaoDAO {
                                 "id_locacao_pk"
                             );
 
-                        case "dataAgendadaParaColeta_locacao":
+                        case "DataAgendadaParaColeta_locacao":
                             return resultado.getDate(
-                                "dataAgendadaParaColeta_locacao"
+                                "DataAgendadaParaColeta_locacao"
                             );
 
-                        case "horarioAgendadoParaColeta_locacao":
+                        case "HorarioAgendadoParaColeta_locacao":
                             return resultado.getTime(
-                                "horarioAgendadoParaColeta_locacao"
+                                "HorarioAgendadoParaColeta_locacao"
                             );
 
-                        case "horaDeColeta_locacao":
+                        case "HorarioDeColeta_locacao":
                             return resultado.getTime(
-                                "horaDeColeta_locacao"
+                                "HorarioDeColeta_locacao"
                             );
 
-                        case "dataDeColeta_locacao":
+                        case "DataDeColeta_locacao":
                             return resultado.getDate(
-                                "dataDeColeta_locacao"
+                                "DataDeColeta_locacao"
+                            );
+
+                        case "Numero_parcelas_locacao":
+                            return resultado.getInt(
+                                "Numero_parcelas_locacao"
                             );
 
                         case "Periodo_locacao":
@@ -168,9 +198,9 @@ public class locacaoDAO {
                                 "cliente_id_cliente_pk"
                             );
 
-                        case "Carro_Disponivel_id_carro_pk":
+                        case "Carro_Disponivel_id_CarroDisponivel_pk":
                             return resultado.getInt(
-                                "Carro_Disponivel_id_carro_pk"
+                                "Carro_Disponivel_id_CarroDisponivel_pk"
                             );
 
                         default:
@@ -185,4 +215,90 @@ public class locacaoDAO {
 
         return null;
     }
+
+    public static java.util.List<java.util.Map<String, Object>>
+        ConsultarLocacoesPorCliente(int idCliente) throws SQLException {
+        
+            String sql = """
+                SELECT
+                    l.id_locacao_pk AS idLocacao,
+                    l.DataAgendadaParaColeta_locacao AS dataLocacao,
+                    l.Numero_parcelas_locacao AS quantidadeParcelas,
+                    l.Periodo_locacao AS periodo,
+                    ca.modelo_carro AS modelo,
+                    cd.ano_carroDisponivel AS ano,
+                    cd.cor_carroDisponivel AS cor,
+                    COALESCE(p.valorTotal, 0) AS valorTotal
+        
+                FROM locacao l
+        
+                INNER JOIN Carro_Disponivel cd
+                    ON cd.id_carro_pk =
+                       l.Carro_Disponivel_id_CarroDisponivel_pk
+        
+                INNER JOIN carro ca
+                    ON ca.id_carro_pk = cd.id_carro_pk
+        
+                LEFT JOIN (
+                    SELECT
+                        locacao_id_locacao_pk,
+                        SUM(ValorTotal_parcela) AS valorTotal
+                    FROM parcela
+                    GROUP BY locacao_id_locacao_pk
+                ) p
+                    ON p.locacao_id_locacao_pk = l.id_locacao_pk
+        
+                WHERE l.cliente_id_cliente_pk = ?
+        
+                ORDER BY l.id_locacao_pk DESC
+                """;
+        
+            java.util.List<java.util.Map<String, Object>> locacoes =
+                new java.util.ArrayList<>();
+        
+            try (
+                Connection conexao = ConexãoBD.conectar();
+                PreparedStatement comando = conexao.prepareStatement(sql)
+            ) {
+            
+                comando.setInt(1, idCliente);
+            
+                try (ResultSet resultado = comando.executeQuery()) {
+                
+                    while (resultado.next()) {
+                    
+                        java.util.Map<String, Object> locacao =
+                            new java.util.LinkedHashMap<>();
+                    
+                        locacao.put("idLocacao",
+                            resultado.getInt("idLocacao"));
+                    
+                        locacao.put("dataLocacao",
+                            resultado.getString("dataLocacao"));
+                    
+                        locacao.put("quantidadeParcelas",
+                            resultado.getInt("quantidadeParcelas"));
+                    
+                        locacao.put("periodo",
+                            resultado.getDouble("periodo"));
+                    
+                        locacao.put("modelo",
+                            resultado.getString("modelo"));
+                    
+                        locacao.put("ano",
+                            resultado.getInt("ano"));
+                    
+                        locacao.put("cor",
+                            resultado.getString("cor"));
+                    
+                        locacao.put("valorTotal",
+                            resultado.getBigDecimal("valorTotal"));
+                    
+                        locacoes.add(locacao);
+                    }
+                }
+            }
+        
+            return locacoes;
+        }
 }

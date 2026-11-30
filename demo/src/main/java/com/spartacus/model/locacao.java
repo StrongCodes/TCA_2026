@@ -11,6 +11,7 @@ public class locacao implements INTERFACE_locacao {
     private LocalTime HorarioAgendadoParaColeta_locacao;
     private LocalTime HorarioDeColeta_locacao;
     private LocalDate DataDeColeta_locacao;
+    private int Numero_parcelas_locacao;
     private double Periodo_locacao;
     private int id_cliente_pk;
     private int id_carro_pk;
@@ -21,16 +22,24 @@ public class locacao implements INTERFACE_locacao {
         LocalTime HorarioAgendadoParaColeta_locacao,
         LocalTime HorarioDeColeta_locacao,
         LocalDate DataDeColeta_locacao,
+        int Numero_parcelas_locacao,
         double Periodo_locacao,
         int id_cliente_pk,
         int id_carro_pk
     ) {
         this.id_locacao_pk = id_locacao_pk;
-        this.DataAgendadaParaColeta_locacao = DataAgendadaParaColeta_locacao;
-        this.HorarioAgendadoParaColeta_locacao = HorarioAgendadoParaColeta_locacao;
-        this.HorarioDeColeta_locacao = HorarioDeColeta_locacao;
-        this.DataDeColeta_locacao = DataDeColeta_locacao;
-        this.Periodo_locacao = Periodo_locacao;
+        this.DataAgendadaParaColeta_locacao =
+            DataAgendadaParaColeta_locacao;
+        this.HorarioAgendadoParaColeta_locacao =
+            HorarioAgendadoParaColeta_locacao;
+        this.HorarioDeColeta_locacao =
+            HorarioDeColeta_locacao;
+        this.DataDeColeta_locacao =
+            DataDeColeta_locacao;
+        this.Numero_parcelas_locacao =
+            Numero_parcelas_locacao;
+        this.Periodo_locacao =
+            Periodo_locacao;
         this.id_cliente_pk = id_cliente_pk;
         this.id_carro_pk = id_carro_pk;
     }
@@ -55,6 +64,10 @@ public class locacao implements INTERFACE_locacao {
 
     public LocalDate getDataDeColeta_locacao() {
         return DataDeColeta_locacao;
+    }
+
+    public int getNumero_parcelas_locacao() {
+        return Numero_parcelas_locacao;
     }
 
     public double getPeriodo_locacao() {
@@ -101,6 +114,13 @@ public class locacao implements INTERFACE_locacao {
     ) {
         this.DataDeColeta_locacao =
             DataDeColeta_locacao;
+    }
+
+    public void setNumero_parcelas_locacao(
+        int Numero_parcelas_locacao
+    ) {
+        this.Numero_parcelas_locacao =
+            Numero_parcelas_locacao;
     }
 
     public void setPeriodo_locacao(double Periodo_locacao) {

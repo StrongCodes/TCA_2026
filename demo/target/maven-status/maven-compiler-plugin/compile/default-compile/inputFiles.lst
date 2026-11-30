@@ -12,6 +12,7 @@
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/routes/BuscaRotas.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/model/reembolso.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/routes/CarroRotas.java
+/home/strong/TCA_2026/demo/src/main/java/com/spartacus/routes/CompraRotas.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/model/carro.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/model/locacao.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/dao/Registro_Gerenciamento_Carro_DisponivelDAO.java
@@ -34,6 +35,7 @@
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/interfaces/INTERFACE_carroDisponivel.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/dao/Registro_Gerenciamento_DescontoDAO.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/db/ConexãoBD.java
+/home/strong/TCA_2026/demo/src/main/java/com/spartacus/routes/LocacaoRotas.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/routes/ClienteRotas.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/model/cliente.java
 /home/strong/TCA_2026/demo/src/main/java/com/spartacus/services/services_BuscaCarros.java

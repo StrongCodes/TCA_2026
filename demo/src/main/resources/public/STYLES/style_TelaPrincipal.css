@@ -1482,3 +1482,11 @@ body.PesquisaAberta .DivCabeçario {
     letter-spacing: 2px;
     color: rgba(239, 239, 232, 0.5);
 }
+
+#ParagrafoNomeUsuario {
+    cursor: pointer;
+}
+
+.ParagrafoNomeUsuario:hover {
+    color: rgb(228, 4, 26);
+}

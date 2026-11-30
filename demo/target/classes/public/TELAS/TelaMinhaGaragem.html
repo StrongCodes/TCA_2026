@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>SPARTACUS - Minha Garagem</title>
+
+    <link rel="icon" href="/imagens/Spartacus_Logo.png" type="image/png">
+    <link rel="stylesheet" href="/STYLES/style_TelaMinhaGaragem.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <div id="DivPrincipalGaragem" class="DivPrincipalGaragem">
+
+        <!-- CABEÇALHO -->
+        <header id="DivCabecalhoGaragem" class="DivCabecalhoGaragem">
+
+            <div class="DivIdentidadeGaragem">
+                <img
+                    src="/imagens/Spartacus_Logo.png"
+                    class="ImagemLogoGaragem"
+                    alt="Logo Spartacus"
+                >
+
+                <p class="ParagrafoTituloGaragem">Spartacus</p>
+            </div>
+
+            <div class="DivUsuarioGaragem">
+
+                <div
+                    class="ImagemUsuarioGaragem"
+                    style="background-image: url('/imagens/Usuario.png');">
+                </div>
+
+                <p id="ParagrafoNomeClienteGaragem">
+                    Carregando...
+                </p>
+
+                <button
+                    type="button"
+                    id="BotaoVoltarGaragem"
+                    class="BotaoVoltarGaragem"
+                    onclick="VoltarTelaAnterior()">
+                    VOLTAR
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="DivConteudoGaragem">
+
+            <section class="DivTituloMinhaGaragem">
+
+                <p class="ParagrafoTituloMinhaGaragem">
+                    MINHA GARAGEM
+                </p>
+
+                <p class="ParagrafoDescricaoGaragem">
+                    Acompanhe suas compras e locações em um só lugar.
+                </p>
+
+            </section>
+
+
+            <!-- ABAS -->
+            <section class="DivAbasGaragem">
+
+                <button
+                    type="button"
+                    id="BotaoAbaCompras"
+                    class="BotaoAbaGaragem Selecionada"
+                    onclick="SelecionarAbaGaragem('compras')">
+
+                    <i data-lucide="car-front"></i>
+                    COMPRAS
+
+                </button>
+
+                <button
+                    type="button"
+                    id="BotaoAbaLocacoes"
+                    class="BotaoAbaGaragem"
+                    onclick="SelecionarAbaGaragem('locacoes')">
+
+                    <i data-lucide="key-round"></i>
+                    LOCAÇÕES
+
+                </button>
+
+            </section>
+
+
+            <!-- ÁREA DE COMPRAS -->
+            <section
+                id="DivComprasGaragem"
+                class="DivAreaGaragem">
+
+                <div class="DivTituloListaGaragem">
+
+                    <div>
+                        <p class="TituloListaGaragem">
+                            VEÍCULOS COMPRADOS
+                        </p>
+
+                        <p class="DescricaoListaGaragem">
+                            Consulte os veículos que você adquiriu.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div id="DivListaComprasGaragem" class="DivListaVeiculosGaragem">
+
+                    <div class="DivMensagemGaragem">
+                        <i data-lucide="car-front"></i>
+
+                        <p>Nenhuma compra encontrada.</p>
+
+                        <span>
+                            Quando você adquirir um veículo, ele aparecerá aqui.
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ÁREA DE LOCAÇÕES -->
+            <section
+                id="DivLocacoesGaragem"
+                class="DivAreaGaragem"
+                style="display: none;">
+
+                <div class="DivTituloListaGaragem">
+
+                    <div>
+                        <p class="TituloListaGaragem">
+                            MINHAS LOCAÇÕES
+                        </p>
+
+                        <p class="DescricaoListaGaragem">
+                            Acompanhe os detalhes dos veículos que você alugou.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div id="DivListaLocacoesGaragem" class="DivListaVeiculosGaragem">
+
+                    <div class="DivMensagemGaragem">
+                        <i data-lucide="key-round"></i>
+
+                        <p>Nenhuma locação encontrada.</p>
+
+                        <span>
+                            Quando você realizar uma locação, ela aparecerá aqui.
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+        <footer class="DivRodapeGaragem">
+
+            <img
+                src="/imagens/Spartacus_Logo.png"
+                alt="Logo Spartacus"
+            >
+
+            <p>SPARTACUS · SUA JORNADA COMEÇA AQUI.</p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="/SCRIPTS/script_TelaMinhaGaragem.js" defer></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

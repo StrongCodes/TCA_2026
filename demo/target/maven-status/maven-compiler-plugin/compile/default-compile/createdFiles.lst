@@ -1,7 +1,9 @@
 com/spartacus/Rotas.class
 com/spartacus/dao/Registro_Gerenciamento_CarroDAO.class
+com/spartacus/routes/LocacaoRotas.class
 com/spartacus/routes/RegistroRotas.class
 com/spartacus/interfaces/INTERFACE_reembolso.class
+com/spartacus/routes/CompraRotas.class
 com/spartacus/model/desconto.class
 com/spartacus/model/Registro_Gerenciamento_Carro_Disponivel.class
 com/spartacus/routes/ClienteRotas.class

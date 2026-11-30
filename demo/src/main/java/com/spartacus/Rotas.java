@@ -3,8 +3,10 @@ package com.spartacus;
 import io.javalin.config.JavalinConfig;
 
 import com.spartacus.routes.GeralRotas;
+import com.spartacus.routes.LocacaoRotas;
 import com.spartacus.routes.RegistroRotas;
 import com.spartacus.routes.ClienteRotas;
+import com.spartacus.routes.CompraRotas;
 import com.spartacus.routes.AdministradorRotas;
 import com.spartacus.routes.CarroRotas;
 import com.spartacus.routes.CarroDisponivelRotas;
@@ -23,6 +25,7 @@ public class Rotas {
         DescontoRotas.configurar(config);
         BuscaRotas.configurar(config);
         RegistroRotas.configurar(config);
-        
+        CompraRotas.configurar(config);
+        LocacaoRotas.configurar(config);
     }
 }

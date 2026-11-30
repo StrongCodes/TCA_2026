@@ -1,3 +1,4 @@
+
 // LÓGICA DE PERSONALIZAR A TELA DE DETALHES
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -8,6 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
         PersonalizaDetalhes(IDdetalhes);
     }
 
+    AtualizaUsuarioCabecario();
+
 });
 
 
@@ -15,7 +18,9 @@ async function PersonalizaDetalhes(id) {
 
     try {
 
+        // ======================================================
         // CONSULTA DADOS DO CARRO
+        // ======================================================
 
         const modelo = await ConsultarCarroPorID(
             id,
@@ -55,7 +60,9 @@ async function PersonalizaDetalhes(id) {
         );
 
 
+        // ======================================================
         // ELEMENTOS DA TELA
+        // ======================================================
 
         const DivDetalhesImagem =
             document.getElementById("DivDetalhesImagem");
@@ -82,19 +89,22 @@ async function PersonalizaDetalhes(id) {
             document.getElementById("ParagrafoValorCilindros");
 
 
+        // ======================================================
         // IMAGEM
+        // ======================================================
 
         DivDetalhesImagem.style.backgroundImage =
             `url('/imagens/${modelo}/${modelo}.png')`;
 
 
+        // ======================================================
         // INFORMAÇÕES PRINCIPAIS
+        // ======================================================
 
         ParagrafoMelhorForma.innerText =
             `Escolha a melhor forma de ter o seu ${modelo}`;
 
-        ParagrafoModelo.innerText =
-            modelo;
+        ParagrafoModelo.innerText = modelo;
 
         ParagrafoAnoeCor.innerText =
             `${modelo} • ${ano} • ${cor}`;
@@ -112,16 +122,9 @@ async function PersonalizaDetalhes(id) {
         console.log("Preço original:", preco);
 
 
-        // CONSULTA O ID DO DESCONTO
-
-        const IDDesconto =
-            await ConsultarCarroDisponivelPorID(
-                id,
-                "desconto_id_desconto_pk"
-            );
-
-
+        // ======================================================
         // ELEMENTOS DO DESCONTO
+        // ======================================================
 
         const DivDesconto =
             document.getElementById("DivDesconto");
@@ -130,10 +133,45 @@ async function PersonalizaDetalhes(id) {
             document.getElementById("ParagrafoDesconto");
 
 
+        // ======================================================
+        // CONSULTA O ID DO DESCONTO
+        // ======================================================
+
+        let IDDesconto = null;
+
+        try {
+
+            IDDesconto =
+                await ConsultarCarroDisponivelPorID(
+                    id,
+                    "desconto_id_desconto_pk"
+                );
+
+        } catch (erro) {
+
+            /*
+             * Se o carro não possui desconto, o backend pode
+             * retornar 404.
+             *
+             * Nesse caso não é um erro da tela.
+             * Apenas significa que o carro não possui promoção.
+             */
+
+            console.log(
+                "Carro sem desconto. Será utilizado o preço normal."
+            );
+
+            IDDesconto = null;
+        }
+
+
+        // ======================================================
         // VERIFICA SE EXISTE DESCONTO
+        // ======================================================
 
         if (
             IDDesconto !== null &&
+            IDDesconto !== undefined &&
             IDDesconto !== "" &&
             IDDesconto !== "null"
         ) {
@@ -146,7 +184,9 @@ async function PersonalizaDetalhes(id) {
             );
 
 
-            // VERIFICA SE A PORCENTAGEM É VÁLIDA
+            // ==================================================
+            // EXISTE DESCONTO VÁLIDO
+            // ==================================================
 
             if (
                 Number.isFinite(porcentagem) &&
@@ -157,15 +197,11 @@ async function PersonalizaDetalhes(id) {
                     preco * (1 - porcentagem / 100);
 
 
-                // EXIBE O DESCONTO
-
                 DivDesconto.style.display = "flex";
 
                 ParagrafoDesconto.innerText =
                     `-${porcentagem}%`;
 
-
-                // EXIBE PREÇO ORIGINAL + PREÇO COM DESCONTO
 
                 ParagrafoPreço.innerHTML = `
 
@@ -183,24 +219,34 @@ async function PersonalizaDetalhes(id) {
 
                 `;
 
-            } else {
+            }
 
-                // DESCONTO INVÁLIDO
+            // ==================================================
+            // ID EXISTE, MAS DESCONTO NÃO É VÁLIDO
+            // ==================================================
+
+            else {
 
                 DivDesconto.style.display = "none";
 
                 ParagrafoPreço.innerText =
                     `R$ ${FormataMoedaOferta(preco)}`;
+
             }
 
-        } else {
+        }
 
-            // NÃO EXISTE DESCONTO
+        // ======================================================
+        // NÃO EXISTE DESCONTO
+        // ======================================================
+
+        else {
 
             DivDesconto.style.display = "none";
 
             ParagrafoPreço.innerText =
                 `R$ ${FormataMoedaOferta(preco)}`;
+
         }
 
 

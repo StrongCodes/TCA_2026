@@ -7,42 +7,48 @@ import java.time.LocalTime;
 public class parcela implements INTERFACE_parcela {
 
     private int id_parcela_pk;
-    private int NumeroDeParcelas_parcela;
-    private LocalDate DataDeVencimento_parcela;
-    private String status_parcela;
+    private LocalDate DataVencimento_parcela;
+    private String Status_parcela;
     private Integer locacao_id_locacao_pk;
     private Integer compra_id_compra_pk;
 
     private double ValorTotal_parcela;
-    private double ValorDeEntrada_parcela;
+    private double ValorEntrada_parcela;
     private String MetodoDePagamento_parcela;
     private LocalDate DataDePagamento_parcela;
     private LocalTime HorarioDePagamento_parcela;
 
     public parcela(
         int id_parcela_pk,
-        int NumeroDeParcelas_parcela,
-        LocalDate DataDeVencimento_parcela,
-        String status_parcela,
+        LocalDate DataVencimento_parcela,
+        String Status_parcela,
         Integer locacao_id_locacao_pk,
         Integer compra_id_compra_pk,
         double ValorTotal_parcela,
-        double ValorDeEntrada_parcela,
+        double ValorEntrada_parcela,
         String MetodoDePagamento_parcela,
         LocalDate DataDePagamento_parcela,
         LocalTime HorarioDePagamento_parcela
     ) {
         this.id_parcela_pk = id_parcela_pk;
-        this.NumeroDeParcelas_parcela = NumeroDeParcelas_parcela;
-        this.DataDeVencimento_parcela = DataDeVencimento_parcela;
-        this.status_parcela = status_parcela;
-        this.locacao_id_locacao_pk = locacao_id_locacao_pk;
-        this.compra_id_compra_pk = compra_id_compra_pk;
-        this.ValorTotal_parcela = ValorTotal_parcela;
-        this.ValorDeEntrada_parcela = ValorDeEntrada_parcela;
-        this.MetodoDePagamento_parcela = MetodoDePagamento_parcela;
-        this.DataDePagamento_parcela = DataDePagamento_parcela;
-        this.HorarioDePagamento_parcela = HorarioDePagamento_parcela;
+        this.DataVencimento_parcela =
+            DataVencimento_parcela;
+        this.Status_parcela =
+            Status_parcela;
+        this.locacao_id_locacao_pk =
+            locacao_id_locacao_pk;
+        this.compra_id_compra_pk =
+            compra_id_compra_pk;
+        this.ValorTotal_parcela =
+            ValorTotal_parcela;
+        this.ValorEntrada_parcela =
+            ValorEntrada_parcela;
+        this.MetodoDePagamento_parcela =
+            MetodoDePagamento_parcela;
+        this.DataDePagamento_parcela =
+            DataDePagamento_parcela;
+        this.HorarioDePagamento_parcela =
+            HorarioDePagamento_parcela;
     }
 
     // GETTERS
@@ -51,16 +57,12 @@ public class parcela implements INTERFACE_parcela {
         return id_parcela_pk;
     }
 
-    public int getNumeroDeParcelas_parcela() {
-        return NumeroDeParcelas_parcela;
-    }
-
-    public LocalDate getDataDeVencimento_parcela() {
-        return DataDeVencimento_parcela;
+    public LocalDate getDataVencimento_parcela() {
+        return DataVencimento_parcela;
     }
 
     public String getStatus_parcela() {
-        return status_parcela;
+        return Status_parcela;
     }
 
     public Integer getLocacao_id_locacao_pk() {
@@ -75,8 +77,8 @@ public class parcela implements INTERFACE_parcela {
         return ValorTotal_parcela;
     }
 
-    public double getValorDeEntrada_parcela() {
-        return ValorDeEntrada_parcela;
+    public double getValorEntrada_parcela() {
+        return ValorEntrada_parcela;
     }
 
     public String getMetodoDePagamento_parcela() {
@@ -97,21 +99,15 @@ public class parcela implements INTERFACE_parcela {
         this.id_parcela_pk = id_parcela_pk;
     }
 
-    public void setNumeroDeParcelas_parcela(
-        int NumeroDeParcelas_parcela
+    public void setDataVencimento_parcela(
+        LocalDate DataVencimento_parcela
     ) {
-        this.NumeroDeParcelas_parcela = NumeroDeParcelas_parcela;
+        this.DataVencimento_parcela =
+            DataVencimento_parcela;
     }
 
-    public void setDataDeVencimento_parcela(
-        LocalDate DataDeVencimento_parcela
-    ) {
-        this.DataDeVencimento_parcela =
-            DataDeVencimento_parcela;
-    }
-
-    public void setStatus_parcela(String status_parcela) {
-        this.status_parcela = status_parcela;
+    public void setStatus_parcela(String Status_parcela) {
+        this.Status_parcela = Status_parcela;
     }
 
     public void setLocacao_id_locacao_pk(
@@ -131,15 +127,13 @@ public class parcela implements INTERFACE_parcela {
     public void setValorTotal_parcela(
         double ValorTotal_parcela
     ) {
-        this.ValorTotal_parcela = ValorTotal_parcela;
+        this.ValorTotal_parcela =
+            ValorTotal_parcela;
     }
 
-    public void setValorDeEntrada_parcela(
-        double ValorDeEntrada_parcela
-    ) {
-        this.ValorDeEntrada_parcela =
-            ValorDeEntrada_parcela;
-    }
+    public void setValorDeEntrada_parcela(double ValorEntrada_parcela) {
+    this.ValorEntrada_parcela = ValorEntrada_parcela;
+}
 
     public void setMetodoDePagamento_parcela(
         String MetodoDePagamento_parcela

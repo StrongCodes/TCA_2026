@@ -12,7 +12,8 @@
     <div id="DivPrincipalLocacao" class="DivPrincipalLocacao">
 
         <div id="DivCabecalhoLocacao" class="DivCabecalhoLocacao">
-            <img id="DivLogoCabecalhoLocacao" class="DivLogoCabecalhoLocacao"
+            <img id="DivLogoCabecalhoLocacao"
+                 class="DivLogoCabecalhoLocacao"
                  src="/imagens/Spartacus_Logo.png">
 
             <p id="ParagrafoTituloCabecalhoLocacao"
@@ -41,10 +42,35 @@
                 <div class="DivLinhaLocacao"></div>
 
                 <p id="ParagrafoPrecoLocacao" class="ParagrafoPrecoLocacao">
-                    R$ 0,00
+                    Carregando preço...
                 </p>
 
-                <p class="ParagrafoTituloPagamento">FORMA DE PAGAMENTO</p>
+                <!-- PERÍODO DA LOCAÇÃO -->
+
+                <p class="ParagrafoTituloPeriodoLocacao">
+                    PERÍODO DA LOCAÇÃO
+                </p>
+
+                <select
+                    id="SelectPeriodoLocacao"
+                    class="SelectPeriodoLocacao"
+                    onchange="AtualizaParcelamentoLocacao()"
+                >
+                    <option value="">Selecione o período</option>
+                    <option value="1">1 mês</option>
+                    <option value="2">2 meses</option>
+                    <option value="3">3 meses</option>
+                    <option value="4">4 meses</option>
+                    <option value="5">5 meses</option>
+                    <option value="6">6 meses</option>
+                    <option value="12">12 meses</option>
+                </select>
+
+                <!-- FORMA DE PAGAMENTO -->
+
+                <p class="ParagrafoTituloPagamento">
+                    FORMA DE PAGAMENTO
+                </p>
 
                 <div id="DivOpcoesPagamentoLocacao"
                      class="DivOpcoesPagamentoLocacao">
@@ -70,32 +96,42 @@
                     </div>
                 </div>
 
-                <p class="ParagrafoTituloParcelamento">PARCELAMENTO</p>
+                <!-- PAGAMENTOS MENSAIS -->
 
-                <select id="SelectParcelasLocacao"
-                        class="SelectParcelasLocacao"
-                        onchange="AtualizaParcelamentoLocacao()">
-                    <option value="1">1x sem juros</option>
-                    <option value="2">2x sem juros</option>
-                    <option value="3">3x sem juros</option>
-                    <option value="6">6x sem juros</option>
-                    <option value="12">12x sem juros</option>
-                    <option value="18">18x sem juros</option>
-                    <option value="24">24x sem juros</option>
-                    <option value="36">36x sem juros</option>
+                <p class="ParagrafoTituloParcelamento">
+                    QUANTIDADE DE PAGAMENTOS
+                </p>
+
+                <select
+                    id="SelectParcelasLocacao"
+                    class="SelectParcelasLocacao"
+                    onchange="AtualizaParcelamentoLocacao()"
+                >
+                    <option value="1">1 pagamento</option>
+                    <option value="2">2 pagamentos</option>
+                    <option value="3">3 pagamentos</option>
+                    <option value="4">4 pagamentos</option>
+                    <option value="5">5 pagamentos</option>
+                    <option value="6">6 pagamentos</option>
+                    <option value="12">12 pagamentos</option>
                 </select>
 
                 <p id="ParagrafoValorParcelaLocacao"
                    class="ParagrafoValorParcelaLocacao">
-                    1x de R$ 0,00
+                    Selecione o período da locação
                 </p>
 
                 <p id="ParagrafoPagamentoSelecionadoLocacao"
-                   class="ParagrafoPagamentoSelecionadoLocacao"></p>
+                   class="ParagrafoPagamentoSelecionadoLocacao">
+                </p>
 
-                <div id="DivBotaoFinalizarLocacao"
-                     class="DivBotaoFinalizarLocacao"
-                     onclick="FinalizarLocacao()">
+                <!-- CONFIRMAR LOCAÇÃO -->
+
+                <div
+                    id="DivBotaoFinalizarLocacao"
+                    class="DivBotaoFinalizarLocacao"
+                    onclick="FinalizarLocacao()"
+                >
                     CONFIRMAR LOCAÇÃO
                 </div>
 
@@ -107,5 +143,6 @@
     <script src="/SCRIPTS/script_ControlaElementosSimples.js" defer></script>
     <script src="/SCRIPTS/script_TelaLocacao.js" defer></script>
     <script src="/SCRIPTS/script_Rotas.js" defer></script>
+
 </body>
 </html>

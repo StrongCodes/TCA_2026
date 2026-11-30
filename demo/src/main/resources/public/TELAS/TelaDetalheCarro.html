@@ -1,160 +1,273 @@
+
 <!DOCTYPE html>
 <html lang="PT-BR">
 <head>
-    <title>spartacus.com</title>
-    <link rel="icon" href="/imagens/Spartacus_Logo.png" type="/imagens/Spartacus_Logo.png">
+    <title>SPARTACUS</title>
+    <link rel="icon" href="/imagens/Spartacus_Logo.png" type="image/png">
     <link rel="stylesheet" href="/STYLES/style__TelaDetalheCarro.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
+
     <div id="DivPrincipal" class="DivPrincipal">
-        <div id="DivFundo" class="DivFundo"></div>
+
+        <div id="DivFundo" class="DivFundo" onclick="FechaLogin()"></div>
+
+        <!-- CABEÇALHO -->
         <div id="DivCabeçario" class="DivCabeçario">
-            <img id="DivLogoCabeçario" class="DivLogoCabeçario" src="/imagens/Spartacus_Logo.png">
-            <p id="ParagrafoTituloCabeçario" class="ParagrafoTituloCabeçario"">Spartacus</p>
-            <div id="DivBotaoMenu" class="DivBotaoMenu" onclick="Menu()">
-                <div id="DivDetalhe_1" class="DivDetalhe_1"></div>
-                <div id="DivDetalhe_2" class="DivDetalhe_2"></div>
-                <div id="DivDetalhe_3" class="DivDetalhe_3"></div>
+
+            <img
+                id="DivLogoCabeçario"
+                class="DivLogoCabeçario"
+                src="/imagens/Spartacus_Logo.png"
+                alt="Spartacus"
+            >
+
+            <p id="ParagrafoTituloCabeçario" class="ParagrafoTituloCabeçario">
+                Spartacus
+            </p>
+
+            <div id="DivUsuarioContainer" class="DivUsuarioContainer">
+
+                <div
+                    id="DivUsuario"
+                    class="DivUsuario"
+                    style="background-image: url('/imagens/Usuario.png');"
+                    onclick="AcaoUsuarioCabecario()"
+                ></div>
+
+                <p
+                    id="ParagrafoNomeUsuario"
+                    class="ParagrafoNomeUsuario"
+                    onclick="AbrirMinhaGaragem()"
+                ></p>
+
             </div>
-            <div id="DivUsuario" class="DivUsuario" style="background-image: url('/imagens/Usuario.png');" onclick="AbreLogin()"></div>
-            <div id="DivMenu" class="DivMenu">
-                <div id="DivMenuCabeçario" class="DivMenuCabeçario">MENU</div>
-                <div id="DivMenuOfertas" class="DivMenuOpçao">Ofertas</div>
-                <div id="DivMenuComprar" class="DivMenuOpçao">Comprar</div>
-                <div id="DivMenuLocar" class="DivMenuOpçao">Locar</div>
-                <div id="DivMenuAjuda" class="DivMenuOpçao">Ajuda</div>
-            </div>
+
         </div>
-        
+
+
+        <!-- LOGIN -->
         <div id="DivLogin" class="DivLogin">
-            <div id="DivFechaLogin" class="DivFechaLogin" onclick="FechaLogin()">
-                <div id="DivDetalheLoginUm" class="DivDetalheLoginUm"></div>
-                <div id="DivDetalheLoginDois" class="DivDetalheLoginDois"></div>
+
+            <div
+                id="DivFechaLogin"
+                class="DivFechaLogin"
+                onclick="FechaLogin()"
+            >
+                <div class="DivDetalheLoginUm"></div>
+                <div class="DivDetalheLoginDois"></div>
             </div>
-            <div id="DivLogoLogin" class="DivLogoLogin" style="background-image: url('/imagens/LogoLogin.png');"></div>
-            <p id="DivTituloLogin" class="DivTituloLogin">SPARTACUS ID</p>
+
+            <!-- ALTERNAR CLIENTE / ADMIN -->
+            <div id="DivTipoLogin" class="DivTipoLogin">
+
+                <span>CLIENTE</span>
+
+                <button
+                    type="button"
+                    id="BotaoAlternarLogin"
+                    class="BotaoAlternarLogin"
+                    onclick="AlternarTipoLogin()"
+                    aria-label="Alternar entre cliente e administrador"
+                >
+                    <span
+                        id="IndicadorTipoLogin"
+                        class="IndicadorTipoLogin"
+                    ></span>
+                </button>
+
+                <span>ADMIN</span>
+
+            </div>
+
+            <div
+                id="DivLogoLogin"
+                class="DivLogoLogin"
+                style="background-image: url('/imagens/LogoLogin.png');"
+            ></div>
+
+            <p id="DivTituloLogin" class="DivTituloLogin">
+                SPARTACUS ID
+            </p>
+
             <p id="ParagrafoRecepçao" class="ParagrafoRecepçao">
                 Bem-vindo à sua área, <strong>Spartacus</strong>!<br><br>
-                
                 • <strong>Avaliar</strong> veículos<br>
                 • <strong>Comprar</strong> veículos<br>
                 • <strong>Locar</strong> veículos
             </p>
+
             <div id="DivInputs" class="DivInputs">
+
                 <div id="DivNome" class="DivNome">
-                    <input 
-                        type="text" 
-                        id="InputTextoNomeLogin" 
+                    <input
+                        type="text"
+                        id="InputTextoNomeLogin"
                         autocomplete="name"
                     >
                     <p id="ParagrafoNome" class="ParagrafoNome">Nome</p>
                 </div>
+
                 <div id="DivEmail" class="DivEmail">
-                    <input 
-                        type="email" 
+                    <input
+                        type="email"
                         id="InputTextoEmailLogin"
                         autocomplete="email"
                     >
                     <p id="ParagrafoEmail" class="ParagrafoEmail">Email</p>
                 </div>
+
                 <div id="DivSenha" class="DivSenha">
-                    <input 
-                        type="password" 
+                    <input
+                        type="password"
                         id="InputTextoSenhaLogin"
-                        autocomplete="new-password"
+                        autocomplete="current-password"
                     >
                     <p id="ParagrafoSenha" class="ParagrafoSenha">Senha</p>
                 </div>
+
                 <div id="DivCpf" class="DivCpf">
-                    <input 
-                        type="text" 
+                    <input
+                        type="text"
                         id="InputTextoCpfLogin"
                         name="cpf"
                         autocomplete="off"
                     >
                     <p id="ParagrafoCpf" class="ParagrafoCpf">CPF</p>
                 </div>
+
             </div>
+
             <p id="ParagrafoErroLogin" class="ParagrafoErroLogin"></p>
-            <div id="DivBotaoEntrarLogin" class="DivBotaoEntrarLogin" onclick="VerificaInputLogin()">Entrar</div>
-            <p id="ParagrafoNãoTenhoUmaConta" class="ParagrafoNãoTenhoUmaConta" onclick="MudaTela('TelaCadastro')">
+
+            <div
+                id="DivBotaoEntrarLogin"
+                class="DivBotaoEntrarLogin"
+                onclick="VerificaLoginSelecionado()"
+            >
+                Entrar
+            </div>
+
+            <p
+                id="ParagrafoNãoTenhoUmaConta"
+                class="ParagrafoNãoTenhoUmaConta"
+                onclick="MudaTela('TelaCadastro')"
+            >
                 Não tem uma conta? Cadastre-se!
             </p>
+
         </div>
+
+
+        <!-- IMAGEM DO VEÍCULO -->
         <div id="DivDetalhesImagem" class="DivDetalhesImagem"></div>
+
+
+        <!-- INFORMAÇÕES DO VEÍCULO -->
         <div id="DivOpçoesDetalhes" class="DivOpçoesDetalhes">
+
             <div class="DivPrimaria">
 
                 <div class="DivModeloDesconto">
-                
+
                     <p id="ParagrafoModelo" class="ParagrafoModelo"></p>
-                
+
                     <div id="DivDesconto">
+
                         <p id="ParagrafoDesconto">-10%</p>
+
                         <span>OFERTA ESPECIAL</span>
+
                     </div>
-                
+
                 </div>
-            
+
                 <p id="ParagrafoAnoeCor" class="ParagrafoAnoeCor"></p>
-            
+
                 <p id="ParagrafoPreço" class="ParagrafoPreço"></p>
-            
+
             </div>
+
             <div id="DivSeparaçao" class="DivSeparaçao"></div>
+
             <div id="DivInformaçoes" class="DivInformaçoes">
-                <p id="ParagrafoEspecificaçoes" class="ParagrafoEspecificaçoes">ESPECIFICAÇÕES</p>
+
+                <p id="ParagrafoEspecificaçoes" class="ParagrafoEspecificaçoes">
+                    ESPECIFICAÇÕES
+                </p>
+
                 <div id="DivCombustivel">
-                    <p id="ParagrafoCombustivel" class="ParagrafoCombustivel">Combustivel</p>
+                    <p class="ParagrafoCombustivel">Combustível</p>
                     <p id="ParagrafoValorCombustivel" class="ParagrafoValorCombustivel"></p>
                 </div>
+
                 <div id="DivPotencia">
-                    <p id="ParagrafoPotencia" class="ParagrafoPotencia">Potência</p>
+                    <p class="ParagrafoPotencia">Potência</p>
                     <p id="ParagrafoValorPotencia" class="ParagrafoValorPotencia"></p>
                 </div>
-                
+
                 <div id="DivCilindros">
-                    <p id="ParagrafoCilindros" class="ParagrafoCilindros">Cilindros</p>
+                    <p class="ParagrafoCilindros">Cilindros</p>
                     <p id="ParagrafoValorCilindros" class="ParagrafoValorCilindros"></p>
                 </div>
-                
+
                 <div id="DivAvaliacao">
-                    <p id="ParagrafoAvaliacao" class="ParagrafoAvaliacao">Avaliação</p>
+                    <p class="ParagrafoAvaliacao">Avaliação</p>
                     <p id="ParagrafoValorAvaliacao" class="ParagrafoValorAvaliacao"></p>
                 </div>
+
             </div>
+
         </div>
+
+
+        <!-- COMPRA E LOCAÇÃO -->
         <div id="DivTenhoInteresse" class="DivTenhoInteresse">
+
             <div
                 id="DivBotaoComprar"
                 class="DivBotaoComprar"
-                onclick="VerificaAcessoTela('TelaCompra')">
-
+                onclick="VerificaAcessoTela('TelaCompra')"
+            >
                 Comprar
-
             </div>
 
             <div
                 id="DivBotaoLocar"
                 class="DivBotaoLocar"
-                onclick="VerificaAcessoTela('TelaLocacao')">
-
+                onclick="VerificaAcessoTela('TelaLocacao')"
+            >
                 Locar
-
             </div>
-            <p id="ParagrafoTenhoInteresse" class="ParagrafoTenhoInteresse">Tenho Interesse</p>
-            <p id="ParagrafoMelhorForma" class="ParagrafoMelhorForma">Escolha a melhor forma de ter o seu</p>
+
+            <p id="ParagrafoTenhoInteresse" class="ParagrafoTenhoInteresse">
+                Tenho Interesse
+            </p>
+
+            <p id="ParagrafoMelhorForma" class="ParagrafoMelhorForma">
+                Escolha a melhor forma de ter o seu
+            </p>
+
         </div>
+
     </div>
+
+
+    <!-- SCRIPTS -->
     <script src="/SCRIPTS/script_Rotas.js" defer></script>
     <script src="/SCRIPTS/script_TelaDetalhes.js" defer></script>
+
     <script src="/SCRIPTS/script_TelaCadastro.js" defer></script>
     <script src="/SCRIPTS/script_Cadastro.js" defer></script>
+
     <script src="/SCRIPTS/script_Login.js" defer></script>
+    <script src="/SCRIPTS/script_LoginAdministrador.js" defer></script>
+
     <script src="/SCRIPTS/script_TelaCompra.js" defer></script>
     <script src="/SCRIPTS/script_TelaLocacao.js" defer></script>
     <script src="/SCRIPTS/script_TelaPrincipal.js" defer></script>
+
 </body>
 </html>

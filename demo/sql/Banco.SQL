@@ -1,3 +1,8 @@
+-- =========================================================
+-- SPARTACUS - BANCO DE DADOS
+-- SCRIPT CORRIGIDO
+-- =========================================================
+
 CREATE DATABASE IF NOT EXISTS BancoBD;
 USE BancoBD;
 
@@ -5,7 +10,6 @@ SET SESSION sql_mode = CONCAT(
     @@SESSION.sql_mode,
     ',STRICT_TRANS_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE'
 );
-
 
 -- =========================================================
 -- CLIENTE
@@ -16,11 +20,11 @@ CREATE TABLE cliente (
     nome_cliente VARCHAR(150) NOT NULL,
     senha_cliente VARCHAR(100) NOT NULL,
     email_cliente VARCHAR(150) NOT NULL,
-    cpf_cliente VARCHAR(11) NOT NULL,
-
-    PRIMARY KEY (id_cliente_pk)
+    cpf_cliente VARCHAR(14) NOT NULL,
+    PRIMARY KEY (id_cliente_pk),
+    UNIQUE (email_cliente),
+    UNIQUE (cpf_cliente)
 );
-
 
 -- =========================================================
 -- ADMINISTRADOR
@@ -31,11 +35,9 @@ CREATE TABLE administrador (
     nome_administrador VARCHAR(150) NOT NULL,
     email_administrador VARCHAR(150) NOT NULL,
     senha_administrador VARCHAR(100) NOT NULL,
-
     PRIMARY KEY (id_administrador_pk),
     UNIQUE (email_administrador)
 );
-
 
 -- =========================================================
 -- CARRO
@@ -44,7 +46,7 @@ CREATE TABLE administrador (
 CREATE TABLE carro (
     id_carro_pk INT NOT NULL AUTO_INCREMENT,
     modelo_carro VARCHAR(100) NOT NULL,
-    numDeCilindros_carro INT NOT NULL,
+    potenciaMotor_carro DOUBLE NOT NULL,
     tipoMotor_carro ENUM(
         'Flex',
         'Gasolina',
@@ -52,11 +54,9 @@ CREATE TABLE carro (
         'Elétrico',
         'Híbrido'
     ) NOT NULL,
-    potenciaMotor_carro DOUBLE NOT NULL,
-
+    numDeCilindros_carro INT NOT NULL,
     PRIMARY KEY (id_carro_pk)
 );
-
 
 -- =========================================================
 -- DESCONTO
@@ -67,14 +67,10 @@ CREATE TABLE desconto (
     porcentagem_desconto DECIMAL(5,2) NOT NULL,
     data_inicio_desconto DATE NOT NULL,
     data_final_desconto DATE NOT NULL,
-
     PRIMARY KEY (id_desconto_pk),
-
-    CHECK (
-        porcentagem_desconto BETWEEN 0 AND 100
-    )
+    CHECK (porcentagem_desconto BETWEEN 0 AND 100),
+    CHECK (data_inicio_desconto <= data_final_desconto)
 );
-
 
 -- =========================================================
 -- CARRO DISPONÍVEL
@@ -94,78 +90,11 @@ CREATE TABLE Carro_Disponivel (
         REFERENCES carro(id_carro_pk),
 
     FOREIGN KEY (desconto_id_desconto_pk)
-        REFERENCES desconto(id_desconto_pk)
-);
-
-
--- =========================================================
--- REGISTRO DE GERENCIAMENTO - CARRO
--- =========================================================
-
-CREATE TABLE Registro_Gerenciamento_Carro (
-    id_registro_pk INT NOT NULL AUTO_INCREMENT,
-    tipoAcao_registro VARCHAR(50) NOT NULL,
-    data_registro DATE NOT NULL,
-    hora_registro TIME NOT NULL,
-
-    carro_id_carro_pk INT NOT NULL,
-    administrador_id_administrador_pk INT NOT NULL,
-
-    PRIMARY KEY (id_registro_pk),
-
-    FOREIGN KEY (carro_id_carro_pk)
-        REFERENCES carro(id_carro_pk),
-
-    FOREIGN KEY (administrador_id_administrador_pk)
-        REFERENCES administrador(id_administrador_pk)
-);
-
-
--- =========================================================
--- REGISTRO DE GERENCIAMENTO - CARRO DISPONÍVEL
--- =========================================================
-
-CREATE TABLE Registro_Gerenciamento_Carro_Disponivel (
-    id_registro_pk INT NOT NULL AUTO_INCREMENT,
-    tipoAcao_registro VARCHAR(50) NOT NULL,
-    data_registro DATE NOT NULL,
-    hora_registro TIME NOT NULL,
-
-    carroDisponivel_id_carro_pk INT NOT NULL,
-    administrador_id_administrador_pk INT NOT NULL,
-
-    PRIMARY KEY (id_registro_pk),
-
-    FOREIGN KEY (carroDisponivel_id_carro_pk)
-        REFERENCES Carro_Disponivel(id_carro_pk),
-
-    FOREIGN KEY (administrador_id_administrador_pk)
-        REFERENCES administrador(id_administrador_pk)
-);
-
-
--- =========================================================
--- REGISTRO DE GERENCIAMENTO - DESCONTO
--- =========================================================
-
-CREATE TABLE Registro_Gerenciamento_Desconto (
-    id_registro_pk INT NOT NULL AUTO_INCREMENT,
-    tipoAcao_registro VARCHAR(50) NOT NULL,
-    data_registro DATE NOT NULL,
-    hora_registro TIME NOT NULL,
-
-    desconto_id_desconto_pk INT NOT NULL,
-    administrador_id_administrador_pk INT NOT NULL,
-
-    PRIMARY KEY (id_registro_pk),
-
-    FOREIGN KEY (desconto_id_desconto_pk)
         REFERENCES desconto(id_desconto_pk),
 
-    FOREIGN KEY (administrador_id_administrador_pk)
-        REFERENCES administrador(id_administrador_pk)
+    CHECK (disponibilidade_carroDisponivel IN (0, 1)),
+    CHECK (preco_carroDisponivel > 0)
 );
-
 
 -- =========================================================
 -- COMPRA
@@ -173,23 +102,24 @@ CREATE TABLE Registro_Gerenciamento_Desconto (
 
 CREATE TABLE compra (
     id_compra_pk INT NOT NULL AUTO_INCREMENT,
-    data_compra DATE NOT NULL,
-    hora_compra TIME NOT NULL,
-    data_coleta_compra DATE NOT NULL,
-    quantidadeParcelas_compra INT NOT NULL,
-
+    DataAgendadaParaColeta_compra DATE NOT NULL,
+    DataDeColeta_compra DATE NULL,
+    HorarioAgendadoParaColeta_compra TIME NOT NULL,
+    HorarioDeColeta_compra TIME NULL,
+    Numero_parcelas_compra INT NOT NULL,
     cliente_id_cliente_pk INT NOT NULL,
-    carro_id_carro_pk INT NOT NULL,
+    Carro_Disponivel_id_CarroDisponivel_pk INT NOT NULL,
 
     PRIMARY KEY (id_compra_pk),
 
     FOREIGN KEY (cliente_id_cliente_pk)
         REFERENCES cliente(id_cliente_pk),
 
-    FOREIGN KEY (carro_id_carro_pk)
-        REFERENCES Carro_Disponivel(id_carro_pk)
-);
+    FOREIGN KEY (Carro_Disponivel_id_CarroDisponivel_pk)
+        REFERENCES Carro_Disponivel(id_carro_pk),
 
+    CHECK (Numero_parcelas_compra > 0)
+);
 
 -- =========================================================
 -- LOCAÇÃO
@@ -197,23 +127,26 @@ CREATE TABLE compra (
 
 CREATE TABLE locacao (
     id_locacao_pk INT NOT NULL AUTO_INCREMENT,
-    data_locacao DATE NOT NULL,
-    hora_locacao TIME NOT NULL,
-    data_coleta_locacao DATE NOT NULL,
-    quantidadeParcelas_locacao INT NOT NULL,
-
+    DataAgendadaParaColeta_locacao DATE NOT NULL,
+    DataDeColeta_locacao DATE NULL,
+    HorarioAgendadoParaColeta_locacao TIME NOT NULL,
+    HorarioDeColeta_locacao TIME NULL,
+    Numero_parcelas_locacao INT NOT NULL,
+    Periodo_locacao DOUBLE NOT NULL,
     cliente_id_cliente_pk INT NOT NULL,
-    carro_id_carro_pk INT NOT NULL,
+    Carro_Disponivel_id_CarroDisponivel_pk INT NOT NULL,
 
     PRIMARY KEY (id_locacao_pk),
 
     FOREIGN KEY (cliente_id_cliente_pk)
         REFERENCES cliente(id_cliente_pk),
 
-    FOREIGN KEY (carro_id_carro_pk)
-        REFERENCES Carro_Disponivel(id_carro_pk)
-);
+    FOREIGN KEY (Carro_Disponivel_id_CarroDisponivel_pk)
+        REFERENCES Carro_Disponivel(id_carro_pk),
 
+    CHECK (Numero_parcelas_locacao > 0),
+    CHECK (Periodo_locacao > 0)
+);
 
 -- =========================================================
 -- PARCELA
@@ -221,88 +154,167 @@ CREATE TABLE locacao (
 
 CREATE TABLE parcela (
     id_parcela_pk INT NOT NULL AUTO_INCREMENT,
-    numero_parcela INT NOT NULL,
-    valorTotal_parcela DECIMAL(12,2) NOT NULL,
-    status_parcela ENUM(
+    ValorEntrada_parcela DECIMAL(12,2) NOT NULL,
+    ValorTotal_parcela DECIMAL(12,2) NOT NULL,
+    DataDePagamento_parcela DATE NULL,
+    HorarioDePagamento_parcela TIME NULL,
+    MetodoDePagamento_parcela VARCHAR(50) NOT NULL,
+    DataVencimento_parcela DATE NOT NULL,
+
+    Status_parcela ENUM(
         'Pendente',
         'Pago',
-        'Atrasado'
+        'Atrasado',
+        'Cancelado'
     ) NOT NULL,
-    dataVencimento_parcela DATE NOT NULL,
-    dataPagamento_parcela DATE NULL,
 
-    compra_id_compra_pk INT NULL,
     locacao_id_locacao_pk INT NULL,
+    compra_id_compra_pk INT NULL,
 
     PRIMARY KEY (id_parcela_pk),
+
+    FOREIGN KEY (locacao_id_locacao_pk)
+        REFERENCES locacao(id_locacao_pk),
 
     FOREIGN KEY (compra_id_compra_pk)
         REFERENCES compra(id_compra_pk),
 
-    FOREIGN KEY (locacao_id_locacao_pk)
-        REFERENCES locacao(id_locacao_pk)
+    CONSTRAINT chk_parcela_origem CHECK (
+        (
+            locacao_id_locacao_pk IS NOT NULL
+            AND compra_id_compra_pk IS NULL
+        )
+        OR
+        (
+            locacao_id_locacao_pk IS NULL
+            AND compra_id_compra_pk IS NOT NULL
+        )
+    ),
+
+    CHECK (ValorEntrada_parcela > 0),
+    CHECK (ValorTotal_parcela > 0)
 );
-
-
--- =========================================================
--- PAGAMENTO
--- =========================================================
-
-CREATE TABLE pagamento (
-    id_pagamento_pk INT NOT NULL AUTO_INCREMENT,
-    tipoPagamento_pagamento ENUM(
-        'Cartão',
-        'Pix',
-        'Boleto',
-        'Dinheiro'
-    ) NOT NULL,
-    data_pagamento DATE NOT NULL,
-    valor_pagamento DECIMAL(12,2) NOT NULL,
-
-    parcela_id_parcela_pk INT NOT NULL,
-
-    PRIMARY KEY (id_pagamento_pk),
-
-    FOREIGN KEY (parcela_id_parcela_pk)
-        REFERENCES parcela(id_parcela_pk)
-);
-
 
 -- =========================================================
 -- REEMBOLSO
 -- =========================================================
 
 CREATE TABLE Reembolso (
-    id_reembolso_pk INT NOT NULL AUTO_INCREMENT,
-    dataSolicitacao_reembolso DATE NOT NULL,
-    dataReembolso_reembolso DATE NULL,
-    valor_reembolso DECIMAL(12,2) NOT NULL,
-
+    id_Reembolso_pk INT NOT NULL AUTO_INCREMENT,
+    Valor_Reembolso DECIMAL(12,2) NOT NULL,
+    DataSoli_Reembolso DATE NOT NULL,
+    HoraSoli_Reembolso TIME NOT NULL,
+    Data_Reembolso DATE NULL,
+    Hora_Reembolso TIME NULL,
+    motivo_Reembolso VARCHAR(255) NOT NULL,
+    cliente_id_cliente_pk INT NOT NULL,
     compra_id_compra_pk INT NULL,
     locacao_id_locacao_pk INT NULL,
 
-    PRIMARY KEY (id_reembolso_pk),
+    PRIMARY KEY (id_Reembolso_pk),
+
+    FOREIGN KEY (cliente_id_cliente_pk)
+        REFERENCES cliente(id_cliente_pk),
 
     FOREIGN KEY (compra_id_compra_pk)
         REFERENCES compra(id_compra_pk),
 
     FOREIGN KEY (locacao_id_locacao_pk)
-        REFERENCES locacao(id_locacao_pk)
+        REFERENCES locacao(id_locacao_pk),
+
+    CONSTRAINT chk_reembolso_origem CHECK (
+        (
+            compra_id_compra_pk IS NOT NULL
+            AND locacao_id_locacao_pk IS NULL
+        )
+        OR
+        (
+            compra_id_compra_pk IS NULL
+            AND locacao_id_locacao_pk IS NOT NULL
+        )
+    ),
+
+    CHECK (Valor_Reembolso > 0)
 );
 
+-- =========================================================
+-- REGISTRO DE GERENCIAMENTO DE CARROS
+-- =========================================================
+
+CREATE TABLE Registro_Gerenciamento_Carro (
+    administrador_id_administrador_pk INT NOT NULL,
+    carro_id_carro_pk INT NOT NULL,
+    descricao_gerenciamento_carro VARCHAR(150) NOT NULL,
+    data_gerenciamento_carro DATE NOT NULL,
+
+    PRIMARY KEY (
+        administrador_id_administrador_pk,
+        carro_id_carro_pk
+    ),
+
+    FOREIGN KEY (administrador_id_administrador_pk)
+        REFERENCES administrador(id_administrador_pk),
+
+    FOREIGN KEY (carro_id_carro_pk)
+        REFERENCES carro(id_carro_pk)
+);
+
+-- =========================================================
+-- REGISTRO DE GERENCIAMENTO DE CARROS DISPONÍVEIS
+-- =========================================================
+
+CREATE TABLE Registro_Gerenciamento_Carro_Disponivel (
+    administrador_id_administrador_pk INT NOT NULL,
+    Carro_Disponivel_id_CarroDisponivel_pk INT NOT NULL,
+    descricao_gerenciamento_carro VARCHAR(150) NOT NULL,
+    data_gerenciamento_carro DATE NOT NULL,
+
+    PRIMARY KEY (
+        administrador_id_administrador_pk,
+        Carro_Disponivel_id_CarroDisponivel_pk
+    ),
+
+    FOREIGN KEY (administrador_id_administrador_pk)
+        REFERENCES administrador(id_administrador_pk),
+
+    FOREIGN KEY (Carro_Disponivel_id_CarroDisponivel_pk)
+        REFERENCES Carro_Disponivel(id_carro_pk)
+);
+
+-- =========================================================
+-- REGISTRO DE GERENCIAMENTO DE DESCONTOS
+-- =========================================================
+
+CREATE TABLE Registro_Gerenciamento_Desconto (
+    administrador_id_administrador_pk INT NOT NULL,
+    desconto_id_desconto_pk INT NOT NULL,
+    descricao_gerenciamento_carro VARCHAR(150) NOT NULL,
+    data_gerenciamento_carro DATE NOT NULL,
+
+    PRIMARY KEY (
+        administrador_id_administrador_pk,
+        desconto_id_desconto_pk
+    ),
+
+    FOREIGN KEY (administrador_id_administrador_pk)
+        REFERENCES administrador(id_administrador_pk),
+
+    FOREIGN KEY (desconto_id_desconto_pk)
+        REFERENCES desconto(id_desconto_pk)
+);
+
+-- =========================================================
+-- TRIGGERS
+-- =========================================================
 
 DELIMITER //
 
-
--- =========================================================
--- DESCONTO
--- =========================================================
+-- VALIDAR DESCONTO
 
 CREATE TRIGGER validarDesconto
 BEFORE INSERT ON desconto
 FOR EACH ROW
 BEGIN
-
     IF NEW.porcentagem_desconto < 0
        OR NEW.porcentagem_desconto > 100 THEN
 
@@ -317,15 +329,12 @@ BEGIN
         SET MESSAGE_TEXT = 'PERIODO DE DESCONTO INVALIDO';
 
     END IF;
-
 END //
-
 
 CREATE TRIGGER atualizarDesconto
 BEFORE UPDATE ON desconto
 FOR EACH ROW
 BEGIN
-
     IF NEW.porcentagem_desconto < 0
        OR NEW.porcentagem_desconto > 100 THEN
 
@@ -340,117 +349,98 @@ BEGIN
         SET MESSAGE_TEXT = 'PERIODO DE DESCONTO INVALIDO';
 
     END IF;
-
 END //
 
-
--- =========================================================
--- COMPRA
--- =========================================================
+-- VALIDAR COMPRA
 
 CREATE TRIGGER validarCompra
 BEFORE INSERT ON compra
 FOR EACH ROW
 BEGIN
-
-    IF NEW.quantidadeParcelas_compra <= 0 THEN
+    IF NEW.Numero_parcelas_compra <= 0 THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'NUMERO DE PARCELAS INVALIDO';
 
     END IF;
 
-    IF NEW.data_coleta_compra < NEW.data_compra THEN
+    IF NEW.DataDeColeta_compra IS NOT NULL
+       AND NEW.DataDeColeta_compra < NEW.DataAgendadaParaColeta_compra THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR A COMPRA';
+        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR AO AGENDAMENTO';
 
     END IF;
-
 END //
-
 
 CREATE TRIGGER atualizarCompra
 BEFORE UPDATE ON compra
 FOR EACH ROW
 BEGIN
-
-    IF NEW.quantidadeParcelas_compra <= 0 THEN
+    IF NEW.Numero_parcelas_compra <= 0 THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'NUMERO DE PARCELAS INVALIDO';
 
     END IF;
 
-    IF NEW.data_coleta_compra < NEW.data_compra THEN
+    IF NEW.DataDeColeta_compra IS NOT NULL
+       AND NEW.DataDeColeta_compra < NEW.DataAgendadaParaColeta_compra THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR A COMPRA';
+        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR AO AGENDAMENTO';
 
     END IF;
-
 END //
 
-
--- =========================================================
--- LOCAÇÃO
--- =========================================================
+-- VALIDAR LOCAÇÃO
 
 CREATE TRIGGER validarLocacao
 BEFORE INSERT ON locacao
 FOR EACH ROW
 BEGIN
-
-    IF NEW.quantidadeParcelas_locacao <= 0 THEN
+    IF NEW.Numero_parcelas_locacao <= 0 THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'NUMERO DE PARCELAS INVALIDO';
 
     END IF;
 
-    IF NEW.data_coleta_locacao < NEW.data_locacao THEN
+    IF NEW.DataDeColeta_locacao IS NOT NULL
+       AND NEW.DataDeColeta_locacao < NEW.DataAgendadaParaColeta_locacao THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR A LOCACAO';
+        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR AO AGENDAMENTO';
 
     END IF;
-
 END //
-
 
 CREATE TRIGGER atualizarLocacao
 BEFORE UPDATE ON locacao
 FOR EACH ROW
 BEGIN
-
-    IF NEW.quantidadeParcelas_locacao <= 0 THEN
+    IF NEW.Numero_parcelas_locacao <= 0 THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'NUMERO DE PARCELAS INVALIDO';
 
     END IF;
 
-    IF NEW.data_coleta_locacao < NEW.data_locacao THEN
+    IF NEW.DataDeColeta_locacao IS NOT NULL
+       AND NEW.DataDeColeta_locacao < NEW.DataAgendadaParaColeta_locacao THEN
 
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR A LOCACAO';
+        SET MESSAGE_TEXT = 'DATA DE COLETA ANTERIOR AO AGENDAMENTO';
 
     END IF;
-
 END //
 
-
--- =========================================================
--- PARCELA
--- =========================================================
+-- VALIDAR PARCELA
 
 CREATE TRIGGER validarParcela
 BEFORE INSERT ON parcela
 FOR EACH ROW
 BEGIN
-
-    -- A parcela precisa pertencer a uma compra OU locação.
-
     IF (
         NEW.locacao_id_locacao_pk IS NULL
         AND NEW.compra_id_compra_pk IS NULL
@@ -464,35 +454,46 @@ BEGIN
 
     END IF;
 
-
-    -- Verifica se o pagamento possui data.
-
-    IF NEW.status_parcela = 'Pago'
-       AND NEW.dataPagamento_parcela IS NULL THEN
+    IF NEW.Status_parcela = 'Pago'
+       AND NEW.DataDePagamento_parcela IS NULL THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'PAGAMENTO PRECISA DE UMA DATA';
 
     END IF;
 
+    SET NEW.ValorTotal_parcela = NEW.ValorEntrada_parcela;
 
-    -- Verifica se o valor da parcela é válido.
+    IF NEW.Status_parcela = 'Pago' THEN
 
-    IF NEW.valorTotal_parcela <= 0 THEN
+        IF NEW.DataDePagamento_parcela <= NEW.DataVencimento_parcela THEN
 
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'VALOR DA PARCELA INVALIDO';
+            SET NEW.ValorTotal_parcela = ROUND(
+                NEW.ValorEntrada_parcela * 0.95, 2
+            );
+
+        ELSE
+
+            SET NEW.ValorTotal_parcela = ROUND(
+                NEW.ValorEntrada_parcela * (
+                    1 + 0.02 + (
+                        0.00033 * DATEDIFF(
+                            NEW.DataDePagamento_parcela,
+                            NEW.DataVencimento_parcela
+                        )
+                    )
+                ), 2
+            );
+
+        END IF;
 
     END IF;
-
 END //
-
 
 CREATE TRIGGER atualizarParcela
 BEFORE UPDATE ON parcela
 FOR EACH ROW
 BEGIN
-
     IF (
         NEW.locacao_id_locacao_pk IS NULL
         AND NEW.compra_id_compra_pk IS NULL
@@ -506,116 +507,77 @@ BEGIN
 
     END IF;
 
-
-    IF NEW.status_parcela = 'Pago'
-       AND NEW.dataPagamento_parcela IS NULL THEN
+    IF NEW.Status_parcela = 'Pago'
+       AND NEW.DataDePagamento_parcela IS NULL THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'PAGAMENTO PRECISA DE UMA DATA';
 
     END IF;
 
+    SET NEW.ValorTotal_parcela = NEW.ValorEntrada_parcela;
 
-    IF NEW.valorTotal_parcela <= 0 THEN
+    IF NEW.Status_parcela = 'Pago' THEN
 
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'VALOR DA PARCELA INVALIDO';
+        IF NEW.DataDePagamento_parcela <= NEW.DataVencimento_parcela THEN
+
+            SET NEW.ValorTotal_parcela = ROUND(
+                NEW.ValorEntrada_parcela * 0.95, 2
+            );
+
+        ELSE
+
+            SET NEW.ValorTotal_parcela = ROUND(
+                NEW.ValorEntrada_parcela * (
+                    1 + 0.02 + (
+                        0.00033 * DATEDIFF(
+                            NEW.DataDePagamento_parcela,
+                            NEW.DataVencimento_parcela
+                        )
+                    )
+                ), 2
+            );
+
+        END IF;
 
     END IF;
-
 END //
 
-
--- =========================================================
--- REEMBOLSO
--- =========================================================
+-- VALIDAR REEMBOLSO
 
 CREATE TRIGGER validarReembolso
 BEFORE INSERT ON Reembolso
 FOR EACH ROW
 BEGIN
-
-    -- O reembolso precisa pertencer a uma compra OU locação.
-
-    IF (
-        NEW.compra_id_compra_pk IS NULL
-        AND NEW.locacao_id_locacao_pk IS NULL
-    ) OR (
-        NEW.compra_id_compra_pk IS NOT NULL
-        AND NEW.locacao_id_locacao_pk IS NOT NULL
-    ) THEN
-
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'REEMBOLSO PRECISA DE UMA ORIGEM VALIDA';
-
-    END IF;
-
-
-    -- A data do reembolso não pode ser anterior à solicitação.
-
-    IF NEW.dataReembolso_reembolso IS NOT NULL
-       AND NEW.dataReembolso_reembolso < NEW.dataSolicitacao_reembolso THEN
+    IF NEW.Data_Reembolso IS NOT NULL
+       AND NEW.Data_Reembolso < NEW.DataSoli_Reembolso THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'DATA DE REEMBOLSO INVALIDA';
 
     END IF;
-
-
-    IF NEW.valor_reembolso <= 0 THEN
-
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'VALOR DE REEMBOLSO INVALIDO';
-
-    END IF;
-
 END //
-
 
 CREATE TRIGGER atualizarReembolso
 BEFORE UPDATE ON Reembolso
 FOR EACH ROW
 BEGIN
-
-    IF (
-        NEW.compra_id_compra_pk IS NULL
-        AND NEW.locacao_id_locacao_pk IS NULL
-    ) OR (
-        NEW.compra_id_compra_pk IS NOT NULL
-        AND NEW.locacao_id_locacao_pk IS NOT NULL
-    ) THEN
-
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'REEMBOLSO PRECISA DE UMA ORIGEM VALIDA';
-
-    END IF;
-
-
-    IF NEW.dataReembolso_reembolso IS NOT NULL
-       AND NEW.dataReembolso_reembolso < NEW.dataSolicitacao_reembolso THEN
+    IF NEW.Data_Reembolso IS NOT NULL
+       AND NEW.Data_Reembolso < NEW.DataSoli_Reembolso THEN
 
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'DATA DE REEMBOLSO INVALIDA';
 
     END IF;
-
-
-    IF NEW.valor_reembolso <= 0 THEN
-
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'VALOR DE REEMBOLSO INVALIDO';
-
-    END IF;
-
 END //
 
 DELIMITER ;
 
-
 -- =========================================================
--- DADOS DOS CARROS
+-- DADOS INICIAIS
 -- =========================================================
 
+-- CLIENTES
 
 INSERT INTO cliente (
     nome_cliente,
@@ -623,16 +585,16 @@ INSERT INTO cliente (
     email_cliente,
     cpf_cliente
 ) VALUES
-('Miguel Lino Souza Forte', 'senha', 'miguellinosouzaforte2010@gmail.com', '12345678909'),
-('pospwsowqiwdi', 'vaitomarnozoio', 'wsjwqsjiwqsjio@gmail.com', '66666666666'),
-('João da Silva', 'teste', 'joao.teste@spartacus.com', '12332112321');
+('Miguel Lino Souza Forte', 'senha',
+ 'miguellinosouzaforte2010@gmail.com', '12345678909'),
 
+('pospwsowqiwdi', 'vaitomarnozoio',
+ 'wsjwqsjiwqsjio@gmail.com', '66666666666'),
 
--- =========================================================
+('João da Silva', 'teste',
+ 'joao.teste@spartacus.com', '12332112321');
+
 -- CARROS
--- =========================================================
-
--- IDs gerados automaticamente
 
 INSERT INTO carro (
     modelo_carro,
@@ -662,12 +624,7 @@ INSERT INTO carro (
 ('E-Ulysse', 136, 'Elétrico', 0),
 ('E-Ducato', 122, 'Elétrico', 0);
 
-
--- =========================================================
 -- DESCONTOS
--- =========================================================
-
--- IDs gerados automaticamente
 
 INSERT INTO desconto (
     data_inicio_desconto,
@@ -679,12 +636,7 @@ INSERT INTO desconto (
 ('2026-03-01', '2026-03-31', 20),
 ('2026-04-01', '2026-04-30', 25);
 
-
--- =========================================================
 -- CARROS DISPONÍVEIS
--- =========================================================
-
--- IDs preservados para corresponder aos carros
 
 INSERT INTO Carro_Disponivel (
     id_carro_pk,
@@ -716,10 +668,13 @@ INSERT INTO Carro_Disponivel (
 (20, 2025, 'Branco', 1, 300000, NULL),
 (21, 2025, 'Branco', 1, 350000, NULL);
 
+-- ADMINISTRADORES
 
-INSERT INTO administrador
-(nome_administrador, email_administrador, senha_administrador)
-VALUES
+INSERT INTO administrador (
+    nome_administrador,
+    email_administrador,
+    senha_administrador
+) VALUES
 ('Admin Miguel', 'miguel@spartacus.com', 'senha'),
 ('Mariana Oliveira', 'mariana@spartacus.com', 'Mariana@123'),
 ('Rafael Martins', 'rafael@spartacus.com', 'Rafael@123'),

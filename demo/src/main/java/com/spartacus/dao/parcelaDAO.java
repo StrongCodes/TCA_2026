@@ -1,3 +1,4 @@
+
 package com.spartacus.dao;
 
 import com.spartacus.db.ConexãoBD;
@@ -11,230 +12,139 @@ import java.sql.Types;
 
 public class parcelaDAO {
 
-    public static void cadastrar(parcela parcela)
-        throws SQLException {
+    public static void cadastrar(parcela parcela) throws SQLException {
 
         String sql = """
             INSERT INTO parcela (
-                NumeroDeParcelas_parcela,
-                DataDeVencimento_parcela,
-                status_parcela,
+                DataVencimento_parcela,
+                Status_parcela,
                 locacao_id_locacao_pk,
                 compra_id_compra_pk,
                 ValorTotal_parcela,
-                ValorDeEntrada_parcela,
+                ValorEntrada_parcela,
                 MetodoDePagamento_parcela,
                 DataDePagamento_parcela,
                 HorarioDePagamento_parcela
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """;
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """;
 
         try (
             Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando =
-                conexao.prepareStatement(sql)
+            PreparedStatement comando = conexao.prepareStatement(sql)
         ) {
 
-            comando.setInt(
+            comando.setDate(
                 1,
-                parcela.getNumeroDeParcelas_parcela()
+                java.sql.Date.valueOf(parcela.getDataVencimento_parcela())
             );
 
-            if (
-                parcela.getDataDeVencimento_parcela()
-                    == null
-            ) {
-                comando.setNull(2, Types.DATE);
+            comando.setString(2, parcela.getStatus_parcela());
+
+            if (parcela.getLocacao_id_locacao_pk() != null) {
+                comando.setInt(3, parcela.getLocacao_id_locacao_pk());
             } else {
-                comando.setDate(
-                    2,
-                    java.sql.Date.valueOf(
-                        parcela.getDataDeVencimento_parcela()
-                    )
-                );
+                comando.setNull(3, Types.INTEGER);
             }
 
-            comando.setString(
-                3,
-                parcela.getStatus_parcela()
-            );
-
-            if (
-                parcela.getLocacao_id_locacao_pk()
-                    == null
-            ) {
+            if (parcela.getCompra_id_compra_pk() != null) {
+                comando.setInt(4, parcela.getCompra_id_compra_pk());
+            } else {
                 comando.setNull(4, Types.INTEGER);
-            } else {
-                comando.setInt(
-                    4,
-                    parcela.getLocacao_id_locacao_pk()
-                );
             }
 
-            if (
-                parcela.getCompra_id_compra_pk()
-                    == null
-            ) {
-                comando.setNull(5, Types.INTEGER);
-            } else {
-                comando.setInt(
-                    5,
-                    parcela.getCompra_id_compra_pk()
-                );
-            }
+            comando.setDouble(5, parcela.getValorTotal_parcela());
+            comando.setDouble(6, parcela.getValorEntrada_parcela());
+            comando.setString(7, parcela.getMetodoDePagamento_parcela());
 
-            comando.setDouble(
-                6,
-                parcela.getValorTotal_parcela()
-            );
-
-            comando.setDouble(
-                7,
-                parcela.getValorDeEntrada_parcela()
-            );
-
-            comando.setString(
-                8,
-                parcela.getMetodoDePagamento_parcela()
-            );
-
-            if (
-                parcela.getDataDePagamento_parcela()
-                    == null
-            ) {
-                comando.setNull(9, Types.DATE);
-            } else {
+            if (parcela.getDataDePagamento_parcela() != null) {
                 comando.setDate(
-                    9,
-                    java.sql.Date.valueOf(
-                        parcela.getDataDePagamento_parcela()
-                    )
+                    8,
+                    java.sql.Date.valueOf(parcela.getDataDePagamento_parcela())
                 );
+            } else {
+                comando.setNull(8, Types.DATE);
             }
 
-            if (
-                parcela.getHorarioDePagamento_parcela()
-                    == null
-            ) {
-                comando.setNull(10, Types.TIME);
-            } else {
+            if (parcela.getHorarioDePagamento_parcela() != null) {
                 comando.setTime(
-                    10,
-                    java.sql.Time.valueOf(
-                        parcela.getHorarioDePagamento_parcela()
-                    )
+                    9,
+                    java.sql.Time.valueOf(parcela.getHorarioDePagamento_parcela())
                 );
+            } else {
+                comando.setNull(9, Types.TIME);
             }
 
             comando.executeUpdate();
         }
     }
 
-    public static Object ConsultarParcelaPorID(
-        int idParcela,
-        String AtributoDesejado
-    ) {
 
-        String sql = """
-            SELECT *
-            FROM parcela
-            WHERE id_parcela_pk = ?
-            """;
+    public static String ConsultarParcelaPorID(
+        int ID,
+        String AtributoDesejado
+    ) throws SQLException {
+
+        String coluna;
+
+        switch (AtributoDesejado) {
+
+            case "DataVencimento":
+                coluna = "DataVencimento_parcela";
+                break;
+
+            case "Status":
+                coluna = "Status_parcela";
+                break;
+
+            case "Locacao":
+                coluna = "locacao_id_locacao_pk";
+                break;
+
+            case "Compra":
+                coluna = "compra_id_compra_pk";
+                break;
+
+            case "ValorTotal":
+                coluna = "ValorTotal_parcela";
+                break;
+
+            case "ValorEntrada":
+                coluna = "ValorEntrada_parcela";
+                break;
+
+            case "MetodoDePagamento":
+                coluna = "MetodoDePagamento_parcela";
+                break;
+
+            case "DataDePagamento":
+                coluna = "DataDePagamento_parcela";
+                break;
+
+            case "HorarioDePagamento":
+                coluna = "HorarioDePagamento_parcela";
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                    "Atributo inválido: " + AtributoDesejado
+                );
+        }
+
+        String sql = "SELECT " + coluna + " FROM parcela WHERE id_parcela_pk = ?";
 
         try (
             Connection conexao = ConexãoBD.conectar();
-            PreparedStatement comando =
-                conexao.prepareStatement(sql)
+            PreparedStatement comando = conexao.prepareStatement(sql)
         ) {
 
-            comando.setInt(1, idParcela);
+            comando.setInt(1, ID);
 
             try (ResultSet resultado = comando.executeQuery()) {
 
                 if (resultado.next()) {
-
-                    switch (AtributoDesejado) {
-
-                        case "id_parcela_pk":
-                            return resultado.getInt(
-                                "id_parcela_pk"
-                            );
-
-                        case "NumeroDeParcelas_parcela":
-                            return resultado.getInt(
-                                "NumeroDeParcelas_parcela"
-                            );
-
-                        case "DataDeVencimento_parcela":
-                            return resultado.getDate(
-                                "DataDeVencimento_parcela"
-                            );
-
-                        case "status_parcela":
-                            return resultado.getString(
-                                "status_parcela"
-                            );
-
-                        case "locacao_id_locacao_pk":
-
-                            int idLocacao =
-                                resultado.getInt(
-                                    "locacao_id_locacao_pk"
-                                );
-
-                            if (resultado.wasNull()) {
-                                return null;
-                            }
-
-                            return idLocacao;
-
-                        case "compra_id_compra_pk":
-
-                            int idCompra =
-                                resultado.getInt(
-                                    "compra_id_compra_pk"
-                                );
-
-                            if (resultado.wasNull()) {
-                                return null;
-                            }
-
-                            return idCompra;
-
-                        case "ValorTotal_parcela":
-                            return resultado.getDouble(
-                                "ValorTotal_parcela"
-                            );
-
-                        case "ValorDeEntrada_parcela":
-                            return resultado.getDouble(
-                                "ValorDeEntrada_parcela"
-                            );
-
-                        case "MetodoDePagamento_parcela":
-                            return resultado.getString(
-                                "MetodoDePagamento_parcela"
-                            );
-
-                        case "DataDePagamento_parcela":
-                            return resultado.getDate(
-                                "DataDePagamento_parcela"
-                            );
-
-                        case "HorarioDePagamento_parcela":
-                            return resultado.getTime(
-                                "HorarioDePagamento_parcela"
-                            );
-
-                        default:
-                            return null;
-                    }
+                    return resultado.getString(1);
                 }
             }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
 
         return null;

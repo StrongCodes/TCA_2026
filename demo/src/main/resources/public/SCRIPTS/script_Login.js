@@ -1,4 +1,5 @@
-// LÓGICA RECEBER RESPOSTA DO BACK DE PRINTAR OS ERROS NO FRONTEND:
+
+// LÓGICA RECEBER RESPOSTA DO BACK E MOSTRAR OS ERROS NO FRONTEND
 
 async function VerificaInputLogin() {
 
@@ -14,11 +15,7 @@ async function VerificaInputLogin() {
 
     try {
 
-        let Resultado = await ValidaLogin_Cliente(
-            email,
-            senha,
-            cpf
-        );
+        let Resultado = await ValidaLogin_Cliente(email, senha, cpf);
 
         if (Resultado > 0) {
 
@@ -75,13 +72,7 @@ async function VerificaInputLogin() {
 }
 
 
-
-
-
-
-
-
-// LÓGICA DE ENVIAR AS CREDENCIAIS DO FRONT PARA DO BACKEND:
+// ENVIAR CREDENCIAIS DO CLIENTE
 
 async function ValidaLogin_Cliente(Email, Senha, Cpf) {
 
@@ -105,113 +96,50 @@ async function ValidaLogin_Cliente(Email, Senha, Cpf) {
 }
 
 
+// ABRIR LOGIN
 
+function AbreLogin() {
 
-
-
-
-// LÓGICA DE MANIPULAR OS ELEMENTOS DO FRONTEND DE LOGIN:
-
-function AbreLogin(){
-    document.getElementById("DivFundo").style.display = "flex"
+    document.getElementById("DivFundo").style.display = "flex";
     document.getElementById("DivLogin").style.display = "flex";
+
     document.getElementById("DivFundo").style.backdropFilter = "blur(5px)";
+
     document.body.style.overflowY = "hidden";
 }
 
-function FechaLogin(){
-    document.getElementById("DivFundo").style.display = "none"
+
+// FECHAR LOGIN
+
+function FechaLogin() {
+
+    document.getElementById("DivFundo").style.display = "none";
     document.getElementById("DivLogin").style.display = "none";
+
     document.getElementById("DivFundo").style.backdropFilter = "none";
+
     document.body.style.overflowY = "auto";
 }
 
 
-if (document.getElementById("InputTextoNomeLogin")) {
+// ABRIR MINHA GARAGEM
 
-    const camposLogin = [
-        {
-            input: "InputTextoNomeLogin",
-            rotulo: "ParagrafoNome",
-            placeholder: "Seu nome completo"
-        },
-        {
-            input: "InputTextoEmailLogin",
-            rotulo: "ParagrafoEmail",
-            placeholder: "seu@email.com"
-        },
-        {
-            input: "InputTextoSenhaLogin",
-            rotulo: "ParagrafoSenha",
-            placeholder: "Sua senha"
-        },
-        {
-            input: "InputTextoCpfLogin",
-            rotulo: "ParagrafoCpf",
-            placeholder: "000.000.000-00"
-        }
-    ];
+function AbrirMinhaGaragem() {
 
-    camposLogin.forEach(campo => {
-
-        const input = document.getElementById(campo.input);
-        const rotulo = document.getElementById(campo.rotulo);
-
-        if (!input || !rotulo) return;
-
-        const placeholderOriginal = input.placeholder;
-
-        input.addEventListener("focus", function() {
-
-            rotulo.classList.add("RotuloElevado");
-
-            input.placeholder = campo.placeholder;
-
-        });
-
-        input.addEventListener("blur", function() {
-
-            if (input.value.trim() === "") {
-
-                rotulo.classList.remove("RotuloElevado");
-
-            }
-
-            input.placeholder = placeholderOriginal;
-
-        });
-
-        // Mantém o rótulo elevado quando já existe conteúdo
-        input.addEventListener("input", function() {
-
-            if (input.value.trim() !== "") {
-
-                rotulo.classList.add("RotuloElevado");
-
-            } else if (document.activeElement !== input) {
-
-                rotulo.classList.remove("RotuloElevado");
-
-            }
-
-        });
-
-        // Verifica se o campo já possui conteúdo ao carregar
-        if (input.value.trim() !== "") {
-
-            rotulo.classList.add("RotuloElevado");
-
-        }
-
-    });
+    window.location.href = "/TELAS/TelaMinhaGaragem.html";
 
 }
 
 
+// ATUALIZAR USUÁRIO NO CABEÇALHO
+
 async function AtualizaUsuarioCabecario() {
 
-    const iconeUsuario = document.getElementById("DivUsuario");
-    const nomeUsuario = document.getElementById("ParagrafoNomeUsuario");
+    const iconeUsuario =
+        document.getElementById("DivUsuario");
+
+    const nomeUsuario =
+        document.getElementById("ParagrafoNomeUsuario");
 
     if (!iconeUsuario || !nomeUsuario) return;
 
@@ -230,17 +158,20 @@ async function AtualizaUsuarioCabecario() {
             nomeUsuario.innerText = dados.nome;
             nomeUsuario.style.display = "flex";
 
-            // Usuário logado: ícone sem clique
-            iconeUsuario.onclick = null;
-            iconeUsuario.style.cursor = "default";
+            iconeUsuario.onclick = AbrirMinhaGaragem;
+            nomeUsuario.onclick = AbrirMinhaGaragem;
+
+            iconeUsuario.style.cursor = "pointer";
+            nomeUsuario.style.cursor = "pointer";
 
         } else {
 
             nomeUsuario.innerText = "";
             nomeUsuario.style.display = "none";
 
-            // Usuário deslogado: ícone abre o login
             iconeUsuario.onclick = AbreLogin;
+            nomeUsuario.onclick = null;
+
             iconeUsuario.style.cursor = "pointer";
 
         }
@@ -249,13 +180,126 @@ async function AtualizaUsuarioCabecario() {
 
         console.error("Erro ao atualizar usuário:", erro);
 
+        nomeUsuario.innerText = "";
         nomeUsuario.style.display = "none";
+
         iconeUsuario.onclick = AbreLogin;
+        nomeUsuario.onclick = null;
+
         iconeUsuario.style.cursor = "pointer";
 
     }
+
 }
 
+
+// ATUALIZAR USUÁRIO QUANDO A PÁGINA ABRIR
+
 document.addEventListener("DOMContentLoaded", () => {
+
     AtualizaUsuarioCabecario();
+
+});
+
+
+// ======================================================
+// LÓGICA DOS CAMPOS DE LOGIN
+// ======================================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const camposLogin = [
+
+        {
+            input: "InputTextoNomeLogin",
+            rotulo: "ParagrafoNome",
+            placeholder: "Seu nome completo"
+        },
+
+        {
+            input: "InputTextoEmailLogin",
+            rotulo: "ParagrafoEmail",
+            placeholder: "seu@email.com"
+        },
+
+        {
+            input: "InputTextoSenhaLogin",
+            rotulo: "ParagrafoSenha",
+            placeholder: "Sua senha"
+        },
+
+        {
+            input: "InputTextoCpfLogin",
+            rotulo: "ParagrafoCpf",
+            placeholder: "000.000.000-00"
+        }
+
+    ];
+
+    camposLogin.forEach(campo => {
+
+        const input = document.getElementById(campo.input);
+        const rotulo = document.getElementById(campo.rotulo);
+
+        if (!input || !rotulo) return;
+
+        const placeholderOriginal = input.placeholder;
+
+        // ATUALIZAR POSIÇÃO DO RÓTULO
+
+        function AtualizaRotulo() {
+
+            if (
+                input.value.trim() !== "" ||
+                document.activeElement === input
+            ) {
+
+                rotulo.classList.add("RotuloElevado");
+
+            } else {
+
+                rotulo.classList.remove("RotuloElevado");
+
+            }
+
+        }
+
+
+        // QUANDO CLICAR NO INPUT
+
+        input.addEventListener("focus", () => {
+
+            rotulo.classList.add("RotuloElevado");
+
+            input.placeholder = campo.placeholder;
+
+        });
+
+
+        // QUANDO SAIR DO INPUT
+
+        input.addEventListener("blur", () => {
+
+            AtualizaRotulo();
+
+            input.placeholder = placeholderOriginal;
+
+        });
+
+
+        // QUANDO DIGITAR
+
+        input.addEventListener("input", () => {
+
+            AtualizaRotulo();
+
+        });
+
+
+        // VERIFICAR SE JÁ EXISTE TEXTO NO CAMPO
+
+        AtualizaRotulo();
+
+    });
+
 });
